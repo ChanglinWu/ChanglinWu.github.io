@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YaMa: a table of local models playing Werewolf</title>
-<meta name="description" content="YaMa runs a game of Werewolf between language models on your own Mac. Watch, or take a seat. A 30-day test build for Apple silicon.">
+<meta name="description" content="YaMa runs a game of Werewolf between AI players on your own Mac. Watch, or take a seat. A 30-day test build for Apple silicon.">
 <meta name="theme-color" content="#10182b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YaMa: a table of local models playing Werewolf">
@@ -118,10 +118,10 @@ const RELEASE = { url: "https://github.com/ChanglinWu/ChanglinWu.github.io/relea
   </div>
   <div class="moon" aria-hidden="true"></div>
   <header class="wrap hero" id="top">
-    <h1><span lang="en">Five models.<br>One is the wolf.</span><span lang="zh-Hans">五个模型，<br>一只狼。</span></h1>
+    <h1><span lang="en">Five players.<br>One is the wolf.</span><span lang="zh-Hans">五个玩家，<br>一只狼。</span></h1>
     <p class="lead">
-      <span lang="en">YaMa runs a game of Werewolf between language models on your own Mac. Watch them argue, or take a seat and try to survive the vote.</span>
-      <span lang="zh-Hans">YaMa 让几个语言模型在你自己的 Mac 上玩狼人杀。你可以旁观它们争论，也可以坐下来，争取活过投票。</span>
+      <span lang="en">YaMa runs a game of Werewolf between AI players on your own Mac. Watch them argue, or take a seat and try to survive the vote.</span>
+      <span lang="zh-Hans">YaMa 让几个 AI 玩家在你自己的 Mac 上玩狼人杀。你可以旁观它们争论，也可以坐下来，争取活过投票。</span>
     </p>
     <div class="act"><span data-get></span>
       <span class="needs"><span lang="en">Apple silicon, macOS 14 or later. Free 30-day test build.</span><span lang="zh-Hans">Apple 芯片，macOS 14 或更新。免费，30 天限时测试版。</span></span>
@@ -155,6 +155,8 @@ const RELEASE = { url: "https://github.com/ChanglinWu/ChanglinWu.github.io/relea
     <dl>
       <div><dt><span lang="en">The models run locally</span><span lang="zh-Hans">模型在本机运行</span></dt>
         <dd><span lang="en">Every seat is played by a model in LM Studio. YaMa asks for no account and no API key.</span><span lang="zh-Hans">每个座位都由 LM Studio 里的模型来玩，YaMa 不要求账号，也不要求 API 密钥。</span></dd></div>
+      <div><dt><span lang="en">One model, separate players</span><span lang="zh-Hans">一个模型，各自独立的玩家</span></dt>
+        <dd><span lang="en">Each player has its own role, notes and calls to the model, and the model carries nothing over from one player to the next. By default one local model plays them all in turn, because a Mac has limited memory. You can give seats different local models. The full version, Pleiades, can also seat Claude, Codex and Gemini at the same table.</span><span lang="zh-Hans">每个玩家都有自己的身份、笔记和模型调用，模型不会把一个玩家知道的事带给下一个。考虑到本机算力和内存有限，测试版默认由同一个本地模型依次扮演所有玩家，你也可以给座位换上不同的本地模型。完整版 Pleiades 还可以让 Claude、Codex 和 Gemini 同桌。</span></dd></div>
       <div><dt><span lang="en">A referee keeps the secrets</span><span lang="zh-Hans">裁判保管秘密</span></dt>
         <dd><span lang="en">Roles, night moves and votes are handled by the app, not by a model. Each player is told only what its role may know.</span><span lang="zh-Hans">身份、夜间行动和投票都由程序处理，不交给模型。每位玩家只会得到自己身份该知道的信息。</span></dd></div>
       <div><dt><span lang="en">Five to eight seats, one can be yours</span><span lang="zh-Hans">五到八个座位，你可以占一个</span></dt>
@@ -200,8 +202,8 @@ const RELEASE = { url: "https://github.com/ChanglinWu/ChanglinWu.github.io/relea
 /* From a real game on 2026-12-24; speeches are verbatim. */
 const GAME = {
  "about": {
-  "en": "Day one of a real test game: five copies of Qwen3.5 4B on one Mac, Round robin rules, not edited.",
-  "zh": "一局真实测试的第一天：五个 Qwen3.5 4B 在同一台 Mac 上，Round robin 规则，发言未经修改（英文原文）。"
+  "en": "Day one of a real test game: five players, all played by one Qwen3.5 4B on one Mac. Round robin rules, not edited.",
+  "zh": "一局真实测试的第一天：五个玩家都由同一台 Mac 上的一个 Qwen3.5 4B 扮演，Round robin 规则，发言未经修改（英文原文）。"
  },
  "roles": {
   "en": {
