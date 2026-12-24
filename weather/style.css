@@ -1,0 +1,30 @@
+/* Four colour themes: background, text, lines and an accent (as R G B, for the classes text-accent, border-theme/30 …). */
+:root { --font-mono: "Fira Code", ui-monospace, Menlo, Consolas, monospace; --font-sans: var(--font-mono); color-scheme: dark; }
+:root, [data-theme="matrix"] { --page: #050a05; --ink: #33ff85; --theme-rgb: 51 255 133; --accent-rgb: 170 255 200; }
+[data-theme="amber"] { --page: #0f0a00; --ink: #ffb000; --theme-rgb: 255 176 0; --accent-rgb: 255 222 140; }
+[data-theme="cyberpunk"] { --page: #080811; --ink: #00f3ff; --theme-rgb: 0 243 255; --accent-rgb: 255 95 140; }
+[data-theme="dark"] { --page: #0f172a; --ink: #8fd3fb; --theme-rgb: 143 211 251; --accent-rgb: 253 186 116; }
+
+html, body { height: 100%; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-mono); }
+input::placeholder { color: rgb(var(--theme-rgb) / .5); }
+#input { caret-color: var(--ink); }
+a:focus-visible, button:focus-visible, select:focus-visible, input[type="checkbox"]:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+input[type="checkbox"] { accent-color: var(--ink); }
+#quick button, .link { border: 1px solid rgb(var(--theme-rgb) / .4); border-radius: 4px; padding: 3px 9px; background: rgb(var(--theme-rgb) / .08); }
+#quick button:hover, .link:hover { background: rgb(var(--theme-rgb) / .22); }
+
+#scanlines { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .6; background: linear-gradient(transparent 50%, rgb(0 0 0 / .25) 50%) 0 0 / 100% 4px; }
+
+.banner { font: 700 clamp(6px, 1.9vw, 13px)/1.15 Menlo, Consolas, "DejaVu Sans Mono", monospace; overflow-x: auto; }
+.card { border: 1px solid rgb(var(--theme-rgb) / .35); border-radius: 6px; background: rgb(0 0 0 / .4); padding: 14px 16px; }
+.card h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid rgb(var(--theme-rgb) / .3); color: rgb(var(--accent-rgb)); font-weight: 700; }
+.card h2 small { font-weight: 400; color: var(--ink); }
+.card h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: rgb(var(--accent-rgb)); }
+.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.cell { border: 1px solid rgb(var(--theme-rgb) / .22); border-radius: 4px; padding: 7px 10px; font-size: 12px; background: rgb(var(--theme-rgb) / .05); }
+.cell b { display: block; font-size: 20px; color: rgb(var(--accent-rgb)); }
+.cell.row { display: flex; justify-content: space-between; gap: 10px; }
+.cell.row b { font-size: 12px; white-space: nowrap; }
+.error { color: #ff8f8f; }
+.wait::after { content: "…"; }

@@ -50,13 +50,13 @@ window.WORKS = {
     // 在这里添加开发项目
     {
       title: "YaMa",
-      url: "yama/",
+      url: "/yama/",
       meta: "macOS app · Apple silicon",
       year: 2026,
       desc: "Local language models play Werewolf on your own Mac. Watch, or take a seat. Public test opens soon.",
       tags: ["macOS", "LLM", "Game"],
       links: [
-        { label: "Guide", url: "yama/guide.html" },
+        { label: "Guide", url: "/yama/guide.html" },
       ],
     },
   ],

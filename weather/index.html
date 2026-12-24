@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Singapore Time & Weather Terminal</title>
+  <meta name="description" content="A terminal for Singapore: local time, live weather, forecasts, lightning and heat stress from the Meteorological Service Singapore, and public holidays.">
+  <meta name="theme-color" content="#050a05">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://changlinwu.github.io/weather/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tw.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col p-2 md:p-6 pb-14 md:pb-14">
+  <div id="scanlines" aria-hidden="true"></div>
+
+  <main class="max-w-5xl mx-auto w-full flex-1 min-h-0 flex flex-col border border-theme/30 rounded-lg bg-black/40 shadow-2xl overflow-hidden">
+    <header class="bg-black/60 px-4 py-3 border-b border-theme/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <h1 class="font-bold tracking-wider">SG-WEATHER-CLI</h1>
+      <div class="text-accent font-bold tabular-nums"><span id="clock">--:--:--</span> SGT</div>
+      <div class="flex items-center gap-4">
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="crt" checked> CRT</label>
+        <label class="flex items-center gap-1.5">Theme
+          <select id="theme" class="bg-black border border-theme/40 px-2 py-1 rounded cursor-pointer">
+            <option value="matrix">Matrix</option><option value="amber">Amber</option><option value="cyberpunk">Cyberpunk</option><option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <nav id="quick" class="bg-black/30 border-b border-theme/30 px-4 py-2 flex flex-wrap gap-2 text-xs" aria-label="Commands">
+      <button type="button" data-cmd="weather">weather</button>
+      <button type="button" data-cmd="forecast">forecast</button>
+      <button type="button" data-cmd="alert">alert</button>
+      <button type="button" data-cmd="air">air</button>
+      <button type="button" data-cmd="date">date</button>
+      <button type="button" data-cmd="holiday">holiday</button>
+      <button type="button" data-cmd="help">help</button>
+      <button type="button" data-cmd="clear">clear</button>
+    </nav>
+
+    <div id="screen" class="flex-1 min-h-0 overflow-y-auto p-4 md:p-6 text-sm leading-relaxed">
+      <div id="output" class="space-y-4" role="log"></div>
+      <form id="prompt" class="flex items-center gap-2 pt-4">
+        <label for="input" class="text-accent font-bold shrink-0">sg@mss:~$</label>
+        <input id="input" type="text" class="flex-1 min-w-0 bg-transparent outline-none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help">
+      </form>
+    </div>
+
+    <footer class="bg-black/80 px-4 py-2 border-t border-theme/30 flex flex-wrap justify-between gap-x-4 text-[11px]">
+      <span>Data: <a href="https://www.weather.gov.sg" target="_blank" rel="noopener" class="underline">Meteorological Service Singapore</a> and NEA, via <a href="https://data.gov.sg" target="_blank" rel="noopener" class="underline">data.gov.sg</a></span>
+      <span>Holidays: <a href="https://www.mom.gov.sg/employment-practices/public-holidays" target="_blank" rel="noopener" class="underline">MOM</a></span>
+    </footer>
+  </main>
+
+  <script src="/assets/js/site.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

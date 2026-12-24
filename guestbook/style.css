@@ -1,0 +1,38 @@
+:root { --font-mono: "Fira Code", ui-monospace, Menlo, monospace; --font-sans: Inter, -apple-system, "PingFang SC", sans-serif; }
+
+body {
+    background-color: #11111b;
+    color: #cdd6f4;
+    font-family: 'Fira Code', monospace;
+}
+
+/* macOS Glass Window Effect */
+.mac-window {
+    background-color: rgba(30, 30, 46, 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(69, 71, 90, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #181825;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #585b70;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+.cursor-blink {
+    animation: blink 1s infinite;
+}
+

@@ -1,0 +1,58 @@
+/* The Christmas dress of the homepage. To put it away, delete the two lines marked "Christmas" in index.html. */
+/* ---------- Christmas: pixel scene (pictures: assets/christmas, drawn by a Python script) ---------- */
+:root { --px: 4px; --ground: calc(var(--px) * 46); }
+body { padding-bottom: calc(var(--px) * 40) !important; justify-content: flex-start; overflow-x: hidden;
+  background: linear-gradient(#0b1730 0 22%, #0f1e3c 22% 44%, #142749 44% 66%, #1a3056 66%) fixed; }
+.xmas-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.xmas-scene > * { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; }
+.xmas-hills { inset: auto 0 -1px; height: var(--ground); clip-path: inset(3px 0 0); background: url(hills.svg) 50% 100% / calc(var(--px) * 240) 100% repeat-x !important; }
+.xmas-moon { width: calc(var(--px) * 19); aspect-ratio: 1; right: 4vw; top: 5vh; background: url(moon.svg) 0 0 / 100% 100%; }
+.sprite { width: calc(var(--px) * var(--w)); height: calc(var(--px) * var(--h)); bottom: calc(var(--px) * var(--b, 5)); background-size: calc(100% * var(--n, 1)) 100%; }
+.two { --n: 2; animation: flip 1.6s step-end infinite; }
+.owl { animation: blink 4.2s step-end infinite; }
+@keyframes flip { 50% { background-position-x: 100%; } }
+.owl     { --w: 24; --h: 33; --b: 5; background-image: url(owl.svg); left: calc(50% - var(--px) * 101); }
+.tree    { --w: 39; --h: 45; --b: 8; background-image: url(tree.svg); right: max(1vw, calc(50% - var(--px) * 158)); }
+.gifts   { --w: 40; --h: 19; --b: 10; background-image: url(gifts.svg); right: max(1vw, calc(50% - var(--px) * 116)); }
+.snowman { display: none; }
+.cabin   { --w: 53; --h: 40; --b: 10; background-image: url(cabin.svg); left: max(1vw, calc(50% - var(--px) * 158)); }
+.pine    { --w: 21; --h: 24; --b: 14; background-image: url(pine.svg); }
+.p1 { left: calc(50% - var(--px) * 60); } .p2 { left: calc(50% + var(--px) * 58); } .p3 { left: calc(50% + var(--px) * 24); --b: 16; }
+/* the yard where snowmen are built, the owl's remarks, the snow that wraps the page, the shovel */
+#xmas-yard { position: fixed; left: 0; bottom: 0; height: var(--ground); z-index: 0; image-rendering: pixelated; touch-action: none; cursor: grab; }
+#xmas-yard:active { cursor: grabbing; }
+#xmas-drift { position: fixed; left: 0; bottom: 0; z-index: 40; pointer-events: none; image-rendering: pixelated; }
+#xmas-bubble { position: fixed; z-index: 1; left: calc(50% - var(--px) * 76); bottom: calc(var(--px) * 26); padding: 6px 12px; background: #fdfaf2; color: #14213b; border: 3px solid #22304d; font: 600 15px 'Pixelify Sans', monospace; opacity: 0; pointer-events: none; }
+#xmas-bubble.shown { opacity: 1; }
+.xmas-tools { position: fixed; z-index: 41; left: 14px; top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.xmas-tools button { font: 600 15px 'Pixelify Sans', monospace; background: #fdfaf2; color: #14213b; border: 3px solid #22304d; padding: 7px 12px; min-height: 40px; cursor: pointer; }
+.xmas-tools button:hover { background: #ffd76a; } .xmas-tools button:active { transform: translate(2px, 2px); } .xmas-tools [hidden] { display: none; }
+.xmas-tools button:focus-visible { outline: 3px solid #b93a33; outline-offset: 2px; }
+#xmas-snow { inset: 0; width: 100%; height: 100%; }
+
+/* The window: square corners, a hard double edge, snow on top and a string of lights */
+#terminal-window { position: relative; z-index: 1; overflow: visible; border-radius: 0; border: 4px solid #f7f2e6; margin-top: 26px;
+  box-shadow: 0 0 0 4px #b93a33, 8px 8px 0 4px rgba(4, 10, 24, .55); height: calc(100vh - 26px - var(--px) * 47); height: calc(100dvh - 26px - var(--px) * 47); min-height: 360px; }
+#terminal-window::before { content: ""; position: absolute; left: -10px; right: -10px; top: -12px; height: 27px; pointer-events: none; z-index: 3;
+  background: url(snowcap.svg) 0 0 / 180px 27px repeat-x; }
+.xmas-lights { position: relative; height: 27px; flex: none; pointer-events: none; background: rgb(var(--xbg)) url(lights-a.svg) 0 0 / 120px 27px repeat-x; }
+.xmas-lights::after { content: ""; position: absolute; inset: 0; background: rgb(var(--xbg)) url(lights-b.svg) 0 0 / 120px 27px repeat-x; animation: swap 1.4s step-end infinite; }
+@keyframes swap { 50% { opacity: 0; } }
+#terminal-window [class*="rounded"] { border-radius: 0; }
+#terminal-window h1, #terminal-window #works-list h2, .tab-btn, #terminal-window h3 { font-family: 'Pixelify Sans', 'Fira Code', monospace; letter-spacing: .01em; }
+.glow-green, .glow-blue, .glow-purple { text-shadow: none; }
+#terminal-window h1 { color: rgb(var(--xbright)); font-weight: 600; font-size: 1.75rem; letter-spacing: .03em; text-shadow: 2px 2px 0 #7c241f; }
+#avatar { width: 120px; height: 165px; background: url(owl.svg) 0 0 / 200% 100%; animation: blink 4.2s step-end infinite; }
+@media (max-width: 1240px) { .xmas-tools { left: 10px; top: 6px; flex-direction: row; } .xmas-tools button { font-size: 13px; padding: 3px 9px; min-height: 34px; }
+  #terminal-window { margin-top: 52px; height: calc(100vh - 52px - var(--px) * 47); height: calc(100dvh - 52px - var(--px) * 47); } }
+body:has(#terminal-window.is-max) { padding-bottom: 0 !important; }
+#terminal-window.is-max { height: calc(100vh - 96px); height: calc(100dvh - 96px); }
+@media (max-width: 1100px) { .cabin, .p2 { display: none; } .tree { right: 2vw; } .owl { left: 2vw; } .gifts { right: calc(2vw + var(--px) * 40); } #xmas-bubble { left: 2vw; } }
+@media (max-width: 640px) { #terminal-window h1 { font-size: 1.25rem; } :root { --px: 2.5px; } .tree { right: 6px; } .owl { left: 6px; } .gifts, .p1, .p3 { display: none; } #xmas-bubble { left: 8px; } .xmas-moon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .two, .owl, .xmas-owl, .xmas-lights::after { animation: none; } .xmas-lights::after { display: none; } }
+/* ---------- Day ---------- */
+.day body { background: linear-gradient(#8ec8ee 0 22%, #a9d6f2 22% 44%, #c5e4f6 44% 66%, #ddf0f9 66%) fixed; }
+.day .xmas-hills { background-image: url(hills-day.svg) !important; }
+.day .xmas-moon { width: calc(var(--px) * 25); background-image: url(sun.svg); }
+.day #terminal-window { border-color: #ffffff; box-shadow: 0 0 0 4px #b93a33, 8px 8px 0 4px rgba(34, 72, 110, .28); }
+.day #terminal-window h1 { text-shadow: 2px 2px 0 #efc3b4; }

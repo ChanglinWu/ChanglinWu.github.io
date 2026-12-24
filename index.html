@@ -14,165 +14,22 @@
   <meta property="og:url" content="https://changlinwu.github.io/">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://changlinwu.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: Object.fromEntries("xbg xpanel xhead xout xline xedge xgrip xink xbright xbody xsoft xmute xdim xgreen xblue xteal xgold xsun xred xorange".split(" ").map(n => [n, `rgb(var(--${n}) / <alpha-value>)`])) } } };
-    // Day from 7:00 to 18:00 by the visitor's own clock, night otherwise; looked at again every minute. ?theme=day or ?theme=night shows one of them.
-    (() => {
-      const asked = new URLSearchParams(location.search).get('theme');
-      const pick = () => { const h = new Date().getHours(), day = asked ? asked === 'day' : h >= 7 && h < 18;
-        document.documentElement.classList.toggle('day', day); document.querySelector('meta[name="theme-color"]').content = day ? '#8ec8ee' : '#0b1730'; };
-      pick(); setInterval(pick, 60000); document.addEventListener('visibilitychange', pick);
-    })();
-  </script>
-  <!-- Google Fonts: Fira Code & Inter -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <style>
-    body {
-      font-family: 'Fira Code', monospace;
-      background: #0b1730;
-      color: rgb(var(--xink));
-      min-height: 100vh;
-    }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgb(var(--xpanel));
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgb(var(--xedge));
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgb(var(--xgrip));
-    }
-
-    /* Terminal Blinking Cursor */
-    .cursor-blink {
-      display: inline-block;
-      width: 8px;
-      height: 18px;
-      background-color: rgb(var(--xgreen));
-      vertical-align: middle;
-      animation: blink 1s step-start infinite;
-    }
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    /* Subtle Glow Effects */
-    .glow-green { text-shadow: 0 0 10px rgba(166, 227, 161, 0.4); }
-    .glow-blue { text-shadow: 0 0 10px rgba(137, 220, 235, 0.4); }
-    .glow-purple { text-shadow: 0 0 10px rgba(203, 166, 247, 0.4); }
-    
-    .terminal-window {
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(137, 220, 235, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      height: 88vh;   /* fallback */
-      height: 88dvh;  /* respects mobile browser toolbars */
-      max-height: 900px;
-    }
-    /* Maximized state (green button) */
-    .terminal-window.is-max {
-      max-width: 100%;
-      height: calc(100vh - 1.5rem);
-      height: calc(100dvh - 1.5rem);
-      max-height: none;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { scrollbar-width: none; }
-    :root { color-scheme: dark; --xbg: 20 35 63; --xpanel: 15 27 51; --xhead: 11 20 40; --xout: 11 20 40; --xline: 42 66 112; --xedge: 63 93 146; --xgrip: 85 119 173; --xink: 247 242 230; --xbright: 255 243 220; --xbody: 213 222 236; --xsoft: 185 201 224; --xmute: 157 176 205; --xdim: 143 164 196; --xgreen: 127 212 149; --xblue: 142 197 242; --xteal: 169 227 239; --xgold: 255 215 106; --xsun: 255 215 106; --xred: 255 154 141; --xorange: 255 176 114; }
-    :root.day { color-scheme: light; --xbg: 253 250 242; --xpanel: 244 238 224; --xhead: 234 226 207; --xout: 234 226 207; --xline: 217 206 182; --xedge: 185 169 135; --xgrip: 160 142 105; --xink: 34 48 77; --xbright: 20 33 59; --xbody: 51 66 95; --xsoft: 70 84 112; --xmute: 79 93 120; --xdim: 82 95 121; --xgreen: 27 98 56; --xblue: 29 84 136; --xteal: 17 90 102; --xgold: 122 77 0; --xsun: 122 77 0; --xred: 163 44 37; --xorange: 140 63 12; }
-    /* ---------- Christmas: pixel scene (pictures: assets/christmas, drawn by a Python script) ---------- */
-    :root { --px: 4px; --ground: calc(var(--px) * 46); }
-    body { padding-bottom: calc(var(--px) * 40) !important; justify-content: flex-start; overflow-x: hidden;
-      background: linear-gradient(#0b1730 0 22%, #0f1e3c 22% 44%, #142749 44% 66%, #1a3056 66%) fixed; }
-    .xmas-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .xmas-scene > * { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; }
-    .xmas-hills { inset: auto 0 -1px; height: var(--ground); clip-path: inset(3px 0 0); background: url(assets/christmas/hills.svg) 50% 100% / calc(var(--px) * 240) 100% repeat-x !important; }
-    .xmas-moon { width: calc(var(--px) * 19); aspect-ratio: 1; right: 4vw; top: 5vh; background: url(assets/christmas/moon.svg) 0 0 / 100% 100%; }
-    .sprite { width: calc(var(--px) * var(--w)); height: calc(var(--px) * var(--h)); bottom: calc(var(--px) * var(--b, 5)); background-size: calc(100% * var(--n, 1)) 100%; }
-    .two { --n: 2; animation: flip 1.6s step-end infinite; }
-    .owl { animation: blink 4.2s step-end infinite; }
-    @keyframes flip { 50% { background-position-x: 100%; } }
-    @keyframes blink { 94% { background-position-x: 100%; } }
-    .owl     { --w: 24; --h: 33; --b: 5; background-image: url(assets/christmas/owl.svg); left: calc(50% - var(--px) * 101); }
-    .tree    { --w: 39; --h: 45; --b: 8; background-image: url(assets/christmas/tree.svg); right: max(1vw, calc(50% - var(--px) * 158)); }
-    .gifts   { --w: 40; --h: 19; --b: 10; background-image: url(assets/christmas/gifts.svg); right: max(1vw, calc(50% - var(--px) * 116)); }
-    .snowman { display: none; }
-    .cabin   { --w: 53; --h: 40; --b: 10; background-image: url(assets/christmas/cabin.svg); left: max(1vw, calc(50% - var(--px) * 158)); }
-    .pine    { --w: 21; --h: 24; --b: 14; background-image: url(assets/christmas/pine.svg); }
-    .p1 { left: calc(50% - var(--px) * 60); } .p2 { left: calc(50% + var(--px) * 58); } .p3 { left: calc(50% + var(--px) * 24); --b: 16; }
-    /* the yard where snowmen are built, the owl's remarks, the snow that wraps the page, the shovel */
-    #xmas-yard { position: fixed; left: 0; bottom: 0; height: var(--ground); z-index: 0; image-rendering: pixelated; touch-action: none; cursor: grab; }
-    #xmas-yard:active { cursor: grabbing; }
-    #xmas-drift { position: fixed; left: 0; bottom: 0; z-index: 40; pointer-events: none; image-rendering: pixelated; }
-    #xmas-bubble { position: fixed; z-index: 1; left: calc(50% - var(--px) * 76); bottom: calc(var(--px) * 26); padding: 6px 12px; background: #fdfaf2; color: #14213b; border: 3px solid #22304d; font: 600 15px 'Pixelify Sans', monospace; opacity: 0; pointer-events: none; }
-    #xmas-bubble.shown { opacity: 1; }
-    .xmas-tools { position: fixed; z-index: 41; left: 14px; top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-    .xmas-tools button { font: 600 15px 'Pixelify Sans', monospace; background: #fdfaf2; color: #14213b; border: 3px solid #22304d; padding: 7px 12px; min-height: 40px; cursor: pointer; }
-    .xmas-tools button:hover { background: #ffd76a; } .xmas-tools button:active { transform: translate(2px, 2px); } .xmas-tools [hidden] { display: none; }
-    .xmas-tools button:focus-visible { outline: 3px solid #b93a33; outline-offset: 2px; }
-    #xmas-snow { inset: 0; width: 100%; height: 100%; }
-
-    /* The window: square corners, a hard double edge, snow on top and a string of lights */
-    #terminal-window { position: relative; z-index: 1; overflow: visible; border-radius: 0; border: 4px solid #f7f2e6; margin-top: 26px;
-      box-shadow: 0 0 0 4px #b93a33, 8px 8px 0 4px rgba(4, 10, 24, .55); height: calc(100vh - 26px - var(--px) * 47); height: calc(100dvh - 26px - var(--px) * 47); min-height: 360px; }
-    #terminal-window::before { content: ""; position: absolute; left: -10px; right: -10px; top: -12px; height: 27px; pointer-events: none; z-index: 3;
-      background: url(assets/christmas/snowcap.svg) 0 0 / 180px 27px repeat-x; }
-    .xmas-lights { position: relative; height: 27px; flex: none; pointer-events: none; background: rgb(var(--xbg)) url(assets/christmas/lights-a.svg) 0 0 / 120px 27px repeat-x; }
-    .xmas-lights::after { content: ""; position: absolute; inset: 0; background: rgb(var(--xbg)) url(assets/christmas/lights-b.svg) 0 0 / 120px 27px repeat-x; animation: swap 1.4s step-end infinite; }
-    @keyframes swap { 50% { opacity: 0; } }
-    #terminal-window [class*="rounded"] { border-radius: 0; }
-    #terminal-window h1, #terminal-window #works-list h2, .tab-btn, #terminal-window h3 { font-family: 'Pixelify Sans', 'Fira Code', monospace; letter-spacing: .01em; }
-    .glow-green, .glow-blue, .glow-purple { text-shadow: none; }
-    #terminal-window h1 { color: rgb(var(--xbright)); font-weight: 600; font-size: 1.75rem; letter-spacing: .03em; text-shadow: 2px 2px 0 #7c241f; }
-    .xmas-owl { width: 120px; height: 165px; background: url(assets/christmas/owl.svg) 0 0 / 200% 100%; animation: blink 4.2s step-end infinite; }
-    @media (max-width: 1240px) { .xmas-tools { left: 10px; top: 6px; flex-direction: row; } .xmas-tools button { font-size: 13px; padding: 3px 9px; min-height: 34px; }
-      #terminal-window { margin-top: 52px; height: calc(100vh - 52px - var(--px) * 47); height: calc(100dvh - 52px - var(--px) * 47); } }
-    body:has(#terminal-window.is-max) { padding-bottom: 0 !important; }
-    #terminal-window.is-max { height: calc(100vh - 96px); height: calc(100dvh - 96px); }
-    @media (max-width: 1100px) { .cabin, .p2 { display: none; } .tree { right: 2vw; } .owl { left: 2vw; } .gifts { right: calc(2vw + var(--px) * 40); } #xmas-bubble { left: 2vw; } }
-    @media (max-width: 640px) { #terminal-window h1 { font-size: 1.25rem; } :root { --px: 2.5px; } .tree { right: 6px; } .owl { left: 6px; } .gifts, .p1, .p3 { display: none; } #xmas-bubble { left: 8px; } .xmas-moon { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .two, .owl, .xmas-owl, .xmas-lights::after { animation: none; } .xmas-lights::after { display: none; } }
-    /* ---------- Day ---------- */
-    .day body { background: linear-gradient(#8ec8ee 0 22%, #a9d6f2 22% 44%, #c5e4f6 44% 66%, #ddf0f9 66%) fixed; }
-    .day .xmas-hills { background-image: url(assets/christmas/hills-day.svg) !important; }
-    .day .xmas-moon { width: calc(var(--px) * 25); background-image: url(assets/christmas/sun.svg); }
-    .day #terminal-window { border-color: #ffffff; box-shadow: 0 0 0 4px #b93a33, 8px 8px 0 4px rgba(34, 72, 110, .28); }
-    .day #terminal-window h1 { text-shadow: 2px 2px 0 #efc3b4; }
-  </style>
+  <link rel="stylesheet" href="/assets/css/tw.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/christmas/christmas.css"><!-- Christmas -->
+  <script src="/assets/js/theme.js"></script>
 </head>
 <body class="flex flex-col justify-center items-center min-h-screen p-3 sm:p-6">
 
-  <!-- Christmas scene behind the window -->
-  <div class="xmas-scene" aria-hidden="true">
-    <div class="xmas-moon"></div><div class="xmas-hills"></div>
-    <div class="sprite pine p1"></div><div class="sprite pine p2"></div><div class="sprite pine p3"></div>
-    <div class="sprite cabin two"></div><div class="sprite tree two"></div>
-    <div class="sprite snowman"></div><div class="sprite gifts"></div><div class="sprite owl" style="--n:2"></div>
-    <canvas id="xmas-snow"></canvas>
-  </div>
-  <canvas id="xmas-yard" role="img" aria-label="Snow to build a snowman in: drag to roll a ball, drop it on another, then add a hat, a scarf and a nose"></canvas>
-  <div id="xmas-bubble" role="status"></div>
-  <canvas id="xmas-drift" aria-hidden="true"></canvas>
-  <div class="xmas-tools"><button type="button" id="xmas-shovel" hidden>Shovel the snow</button><button type="button" id="xmas-melt" hidden>Melt my snowmen</button></div>
-
-
   <!-- Main macOS Window Container -->
   <div id="terminal-window" class="terminal-window w-full max-w-4xl bg-xbg rounded-xl overflow-hidden flex flex-col transition-all duration-300">
-    
+
     <!-- Window Header (macOS Title Bar) -->
     <div class="bg-xpanel px-4 py-3 flex items-center justify-between border-b border-xline shrink-0">
       <!-- Window Controls (Red, Yellow, Green Buttons) -->
@@ -190,23 +47,23 @@
 
       <!-- Navigation Tabs -->
       <div class="flex items-center space-x-1 sm:space-x-2 text-xs overflow-x-auto no-scrollbar">
-        <button onclick="switchTab('home')" id="tab-home" class="tab-btn shrink-0 px-3 py-1 rounded-md bg-xbg text-xink border border-xline flex items-center space-x-1.5 transition">
+        <button type="button" data-tab="home" id="tab-home" class="tab-btn shrink-0 px-3 py-1 rounded-md bg-xbg text-xink border border-xline flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-terminal text-xteal"></i>
           <span class="hidden sm:inline">index.sh</span>
         </button>
-        <button onclick="switchTab('about')" id="tab-about" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
+        <button type="button" data-tab="about" id="tab-about" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-user text-xgreen"></i>
           <span class="hidden sm:inline">neofetch.sys</span>
         </button>
-        <button onclick="switchTab('projects')" id="tab-projects" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
+        <button type="button" data-tab="projects" id="tab-projects" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-folder-open text-xsun"></i>
           <span class="hidden sm:inline">apps.json</span>
         </button>
-        <button onclick="switchTab('works')" id="tab-works" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
+        <button type="button" data-tab="works" id="tab-works" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-book text-xblue"></i>
           <span class="hidden sm:inline">works.md</span>
         </button>
-        <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
+        <button type="button" data-tab="lab" id="tab-lab" class="tab-btn shrink-0 px-3 py-1 rounded-md text-xsoft hover:bg-xline flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-flask text-xorange"></i>
           <span class="hidden sm:inline">lab/</span>
         </button>
@@ -219,11 +76,9 @@
       </div>
     </div>
 
-    <div class="xmas-lights" aria-hidden="true"></div>
-
     <!-- Terminal Content Area -->
     <div id="terminal-body" class="p-4 sm:p-6 overflow-y-auto flex-grow space-y-6 text-sm sm:text-base leading-relaxed">
-      
+
       <!-- Welcome Line Prompt -->
       <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
         <span class="text-xgreen font-semibold">changlin@github</span>
@@ -247,16 +102,16 @@
         <p class="text-xbody">
           Welcome to <strong class="text-xbright">WU Changlin's GitHub Hub</strong>. Explore personal projects, system info, and interactive utilities built with code.
         </p>
-        
+
         <div class="pt-2 flex flex-wrap gap-3">
-          <a href="https://github.com/ChanglinWu" target="_blank" rel="noopener noreferrer" 
+          <a href="https://github.com/ChanglinWu" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-4 py-2 bg-xline hover:bg-xedge text-xink hover:text-xteal rounded-lg text-xs sm:text-sm font-medium border border-xedge transition duration-200">
             <i class="fa-brands fa-github text-base"></i>
             <span>GitHub Profile</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-xsoft"></i>
           </a>
-          
-          <button onclick="copyToClipboard('https://github.com/ChanglinWu', 'Profile URL copied!')" 
+
+          <button type="button" id="copy-url"
                   class="inline-flex items-center gap-2 px-3 py-2 bg-xpanel hover:bg-xline text-xsoft hover:text-xink rounded-lg text-xs sm:text-sm font-medium border border-xline transition duration-200"
                   title="Copy Profile URL">
             <i class="fa-regular fa-copy"></i>
@@ -278,7 +133,7 @@
         <div class="bg-xpanel/90 border border-xline rounded-lg p-4 sm:p-5 flex flex-col md:flex-row gap-6 items-start">
           <!-- ASCII Logo Header -->
           <div class="text-xteal font-mono text-xs leading-tight hidden sm:block select-none shrink-0">
-<div class="xmas-owl" role="img" aria-label="Xiaojie the owl in a Santa hat"></div>
+<div id="avatar" role="img" aria-label="Xiaojie the owl"></div>
           </div>
 
           <!-- Neofetch Detail Table -->
@@ -326,7 +181,7 @@
             <span class="text-xgold font-semibold">$</span>
             <span class="text-xbright">python3 main.py</span>
           </div>
-          <button onclick="runPythonDemo()" class="text-xs px-2.5 py-1 bg-xline hover:bg-xedge text-xgreen rounded border border-xedge transition flex items-center gap-1">
+          <button type="button" id="run-python" class="text-xs px-2.5 py-1 bg-xline hover:bg-xedge text-xgreen rounded border border-xedge transition flex items-center gap-1">
             <i class="fa-solid fa-play text-[10px]"></i> Run Code
           </button>
         </div>
@@ -360,9 +215,9 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          
-          <!-- App 1: Kowloon Tong Time -->
-          <a href="hko_cli_terminal_web_app.html" 
+
+          <!-- App 1: Singapore time and weather -->
+          <a href="/weather/"
              class="group bg-xpanel hover:bg-xline border border-xline hover:border-xteal p-4 rounded-xl transition duration-200 flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
@@ -371,19 +226,19 @@
                 </div>
                 <i class="fa-solid fa-arrow-right text-xdim group-hover:text-xteal group-hover:translate-x-1 transition duration-200"></i>
               </div>
-              <h3 class="font-bold text-xink group-hover:text-xteal transition">Kowloon Tong Time</h3>
+              <h3 class="font-bold text-xink group-hover:text-xteal transition">Singapore Time</h3>
               <p class="text-xs text-xsoft leading-relaxed">
-                Terminal-style web application for real-time Hong Kong Observatory time and weather updates.
+                Singapore time, live weather and forecasts from the Meteorological Service Singapore, in a terminal.
               </p>
             </div>
             <div class="flex items-center gap-1.5 text-[11px] text-xgreen font-mono">
               <i class="fa-solid fa-terminal text-[10px]"></i>
-              <span>hko_cli_terminal_web_app</span>
+              <span>weather</span>
             </div>
           </a>
 
           <!-- App 2: Py3 practice -->
-          <a href="python_idle_online_teaching_platform.html" 
+          <a href="/python/"
              class="group bg-xpanel hover:bg-xline border border-xline hover:border-xsun p-4 rounded-xl transition duration-200 flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
@@ -399,12 +254,12 @@
             </div>
             <div class="flex items-center gap-1.5 text-[11px] text-xsun font-mono">
               <i class="fa-solid fa-code text-[10px]"></i>
-              <span>python_idle_teaching</span>
+              <span>python</span>
             </div>
           </a>
 
           <!-- App 3: Chat Board -->
-          <a href="macos_terminal_guestbook.html" 
+          <a href="/guestbook/"
              class="group bg-xpanel hover:bg-xline border border-xline hover:border-xgold p-4 rounded-xl transition duration-200 flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
@@ -420,7 +275,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[11px] text-xgold font-mono">
               <i class="fa-solid fa-message text-[10px]"></i>
-              <span>macos_terminal_guestbook</span>
+              <span>guestbook</span>
             </div>
           </a>
 
@@ -466,17 +321,17 @@
     <!-- Quick Command Pill Bar -->
     <div class="bg-xpanel px-4 py-2 border-t border-xline flex items-center gap-2 overflow-x-auto text-xs shrink-0 no-scrollbar">
       <span class="text-xdim font-semibold text-[11px] uppercase tracking-wider shrink-0">Quick Cmds:</span>
-      <button onclick="executeCommand('help')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xteal rounded transition shrink-0">help</button>
-      <button onclick="executeCommand('projects')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xsun rounded transition shrink-0">projects</button>
-      <button onclick="executeCommand('neofetch')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xgreen rounded transition shrink-0">neofetch</button>
-      <button onclick="executeCommand('works')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xblue rounded transition shrink-0">works</button>
-      <button onclick="executeCommand('lab')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xorange rounded transition shrink-0">lab</button>
-      <button onclick="executeCommand('whoami')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xblue rounded transition shrink-0">whoami</button>
-      <button onclick="executeCommand('python')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xsun rounded transition shrink-0">python</button>
-      <button onclick="executeCommand('quote')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xbright rounded transition shrink-0">quote</button>
-      <button onclick="executeCommand('github')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xgold rounded transition shrink-0">github</button>
-      <button onclick="executeCommand('date')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xred rounded transition shrink-0">date</button>
-      <button onclick="executeCommand('clear')" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xsoft rounded transition shrink-0">clear</button>
+      <button type="button" data-cmd="help" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xteal rounded transition shrink-0">help</button>
+      <button type="button" data-cmd="projects" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xsun rounded transition shrink-0">projects</button>
+      <button type="button" data-cmd="neofetch" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xgreen rounded transition shrink-0">neofetch</button>
+      <button type="button" data-cmd="works" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xblue rounded transition shrink-0">works</button>
+      <button type="button" data-cmd="lab" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xorange rounded transition shrink-0">lab</button>
+      <button type="button" data-cmd="whoami" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xblue rounded transition shrink-0">whoami</button>
+      <button type="button" data-cmd="python" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xsun rounded transition shrink-0">python</button>
+      <button type="button" data-cmd="quote" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xbright rounded transition shrink-0">quote</button>
+      <button type="button" data-cmd="github" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xgold rounded transition shrink-0">github</button>
+      <button type="button" data-cmd="date" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xred rounded transition shrink-0">date</button>
+      <button type="button" data-cmd="clear" class="px-2.5 py-1 bg-xline hover:bg-xedge text-xsoft rounded transition shrink-0">clear</button>
     </div>
 
     <!-- Interactive Terminal Command Prompt Footer -->
@@ -487,7 +342,7 @@
         <span class="text-xblue font-semibold">~</span>
         <span class="text-xgold font-semibold">$</span>
       </div>
-      <input type="text" id="terminal-input" 
+      <input type="text" id="terminal-input"
              class="bg-transparent border-none outline-none text-xink text-xs sm:text-sm font-mono w-full focus:ring-0 placeholder-xgrip"
              placeholder="Type 'help' (↑↓ history, Tab to complete)..."
              aria-label="Terminal command input"
@@ -504,417 +359,8 @@
   </div>
 
   <!-- Academic work & dev projects data: edit works.js to update the Works section -->
-  <script src="works.js"></script>
-  <script>
-    const inputField = document.getElementById('terminal-input');
-    const terminalBody = document.getElementById('terminal-body');
-    const cliLog = document.getElementById('cli-output-log');
-
-    // Experiments shown in the lab/ section and by the `lab` command
-    const LAB_ITEMS = [
-      { file: 'snowman.html', name: 'Build a Snowman', desc: 'Roll snowballs, stack them, dress them up', icon: 'fa-snowman' },
-      { file: '3d_interactive_room_homepage.html', name: '3D Interactive Room', desc: 'Explorable 3D personal studio space', icon: 'fa-cube' },
-      { file: '3d_model_studio.html', name: '3D Model Studio (EN)', desc: 'GLTF/GLB asset exhibition viewer', icon: 'fa-shapes' },
-      { file: '3d_model_studio_cn.html', name: '3D Model Studio (中文)', desc: 'GLTF/GLB 模型展示（中文版）', icon: 'fa-shapes' },
-      { file: 'saber_3d_showcase.html', name: 'Saber 3D Showcase', desc: 'Character model viewer experiment', icon: 'fa-khanda' },
-    ];
-    document.getElementById('lab-list').innerHTML = LAB_ITEMS.map(item => `
-      <a href="${item.file}" class="group flex items-center gap-3 px-4 py-2.5 hover:bg-xline transition">
-        <i class="fa-solid ${item.icon} text-xorange w-4 text-center"></i>
-        <span class="font-semibold text-xink group-hover:text-xorange transition shrink-0">${item.name}</span>
-        <span class="text-xmute text-xs truncate hidden sm:inline">${item.desc}</span>
-        <i class="fa-solid fa-arrow-right ml-auto text-xdim group-hover:text-xorange group-hover:translate-x-1 transition"></i>
-      </a>`).join('');
-
-    // ---------- Works section (academic + dev), data from works.js ----------
-    const WORKS = window.WORKS || { academic: [], dev: [] };
-    const WORK_GROUPS = [
-      { key: 'academic', label: 'Academic', color: 'rgb(var(--xblue))' },
-      { key: 'dev', label: 'Dev Projects', color: 'rgb(var(--xgreen))' },
-    ];
-
-    function safeUrl(url) {
-      // allow http(s), mailto, relative paths and anchors; block javascript:/data:/vbscript:
-      const u = String(url || '').trim();
-      return u && !/^(javascript|data|vbscript):/i.test(u.replace(/\s/g, '')) ? u : '';
-    }
-
-    function renderWorkItem(item, color) {
-      const title = escapeHTML(String(item.title || 'Untitled'));
-      const url = safeUrl(item.url);
-      const titleHtml = url
-        ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener" class="hover:underline decoration-1 underline-offset-4" style="text-decoration-color:${color}">${title}</a>`
-        : title;
-      const img = safeUrl(item.image);
-      const tags = (item.tags || []).map(t => `<span class="text-xmute">#${escapeHTML(String(t))}</span>`).join(' ');
-      const links = (item.links || [])
-        .filter(l => safeUrl(l.url))
-        .map(l => `<a href="${escapeHTML(safeUrl(l.url))}" target="_blank" rel="noopener" class="hover:text-xink transition" style="color:${color}">[${escapeHTML(String(l.label || 'link'))}]</a>`)
-        .join(' ');
-      return `
-        <li class="flex gap-4 py-3">
-          ${img ? `<img src="${escapeHTML(img)}" alt="" loading="lazy" class="w-20 h-14 sm:w-28 sm:h-20 object-cover rounded border border-xline shrink-0 bg-xpanel">` : ''}
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex items-baseline justify-between gap-3">
-              <h3 class="font-semibold text-xink text-sm leading-snug">${titleHtml}</h3>
-              ${item.year ? `<span class="text-xs text-xdim shrink-0">${escapeHTML(String(item.year))}</span>` : ''}
-            </div>
-            ${item.meta ? `<p class="text-xs text-xsoft">${escapeHTML(String(item.meta))}</p>` : ''}
-            ${item.desc ? `<p class="text-xs text-xmute leading-relaxed">${escapeHTML(String(item.desc))}</p>` : ''}
-            ${(tags || links) ? `<p class="text-xs flex flex-wrap gap-x-3 gap-y-1 pt-0.5">${links}${links && tags ? '<span class="text-xedge">·</span>' : ''}${tags}</p>` : ''}
-          </div>
-        </li>`;
-    }
-
-    function renderWorks(filter = 'all') {
-      const list = document.getElementById('works-list');
-      list.innerHTML = WORK_GROUPS
-        .filter(g => filter === 'all' || filter === g.key)
-        .map(g => {
-          const items = WORKS[g.key] || [];
-          return `
-            <div>
-              <h2 class="text-xs uppercase tracking-widest font-semibold pb-1 border-b border-xline" style="color:${g.color}">
-                ${g.label} <span class="text-xdim normal-case tracking-normal">(${items.length})</span>
-              </h2>
-              ${items.length
-                ? `<ul class="divide-y divide-xline/60">${items.map(i => renderWorkItem(i, g.color)).join('')}</ul>`
-                : `<p class="py-3 text-xs text-xdim italic">Coming soon.</p>`}
-            </div>`;
-        }).join('');
-      document.querySelectorAll('#works-filter button').forEach(b => {
-        const on = b.dataset.filter === filter;
-        b.classList.toggle('text-xink', on);
-        b.classList.toggle('underline', on);
-        b.classList.toggle('underline-offset-4', on);
-      });
-    }
-    document.querySelectorAll('#works-filter button').forEach(b =>
-      b.addEventListener('click', () => renderWorks(b.dataset.filter)));
-    renderWorks();
-
-    // Focus the input when clicking empty terminal space (desktop only,
-    // never while selecting text or clicking a link/button)
-    const isTouch = window.matchMedia('(hover: none)').matches;
-    terminalBody.addEventListener('click', (e) => {
-      if (isTouch) return;
-      if (e.target.closest('a, button, input, pre, code')) return;
-      if (window.getSelection().toString()) return;
-      inputField.focus({ preventScroll: true });
-    });
-
-    // Command history + Tab completion
-    const COMMANDS = ['help', 'shovel', 'snowman', 'projects', 'ls', 'works', 'lab', 'neofetch', 'about', 'whoami', 'github', 'python', 'quote', 'date', 'history', 'clear', 'cd'];
-    const history = [];
-    let historyIndex = 0;
-
-    inputField.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const command = inputField.value.trim();
-        if (command) {
-          history.push(command);
-          historyIndex = history.length;
-          executeCommand(command);
-          inputField.value = '';
-        }
-      } else if (e.key === 'ArrowUp') {
-        if (!history.length) return;
-        e.preventDefault();
-        historyIndex = Math.max(0, historyIndex - 1);
-        inputField.value = history[historyIndex];
-      } else if (e.key === 'ArrowDown') {
-        if (!history.length) return;
-        e.preventDefault();
-        historyIndex = Math.min(history.length, historyIndex + 1);
-        inputField.value = history[historyIndex] || '';
-      } else if (e.key === 'Tab') {
-        const partial = inputField.value.trim().toLowerCase();
-        if (!partial) return;
-        e.preventDefault();
-        const matches = COMMANDS.filter(c => c.startsWith(partial));
-        if (matches.length === 1) {
-          inputField.value = matches[0];
-        } else if (matches.length > 1) {
-          showToast(matches.join('  '));
-        }
-      }
-    });
-
-    // Command Interpreter
-    function executeCommand(cmd) {
-      let lowerCmd = cmd.toLowerCase().trim().replace(/\s+/g, ' ');
-      // `cd projects` / `cd lab` / `cd ~` behave like tab switches
-      const cdMap = { 'cd projects': 'projects', 'cd apps': 'projects', 'cd lab': 'lab', 'cd works': 'works', 'cd ~': 'home', 'cd': 'home', 'cd about': 'about' };
-      let cdTarget = null;
-      let keepScroll = false; // commands that jump to a section shouldn't auto-scroll to bottom
-      if (lowerCmd === 'cd' || lowerCmd.startsWith('cd ')) {
-        cdTarget = cdMap[lowerCmd] || null;
-        lowerCmd = 'cd';
-      }
-
-      // Create command prompt line log
-      const logItem = document.createElement('div');
-      logItem.className = 'space-y-2 my-3';
-
-      const promptLine = document.createElement('div');
-      promptLine.className = 'flex items-center gap-2 text-xs sm:text-sm';
-      promptLine.innerHTML = `
-        <span class="text-xgreen font-semibold">changlin@github</span>
-        <span class="text-xdim">:</span>
-        <span class="text-xblue font-semibold">~</span>
-        <span class="text-xgold font-semibold">$</span>
-        <span class="text-xbright">${escapeHTML(cmd)}</span>
-      `;
-      logItem.appendChild(promptLine);
-
-      const response = document.createElement('div');
-      response.className = 'text-xs sm:text-sm text-xink pl-2 border-l-2 border-xline';
-
-      switch (lowerCmd) {
-        case 'help':
-          response.innerHTML = `
-            <div class="space-y-1 py-1 text-xbody">
-              <p class="text-xteal font-semibold">Available Commands:</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                <div><span class="text-xgreen font-mono">projects</span> / <span class="text-xgreen font-mono">ls</span> : List mini-apps</div>
-                <div><span class="text-xgreen font-mono">works</span> : Academic work &amp; dev projects</div>
-                <div><span class="text-xgreen font-mono">lab</span> : List experiments</div>
-                <div><span class="text-xgreen font-mono">neofetch</span> / <span class="text-xgreen font-mono">about</span> : Display system info</div>
-                <div><span class="text-xgreen font-mono">whoami</span> : Who runs this place</div>
-                <div><span class="text-xgreen font-mono">cd</span> &lt;projects|works|lab|about|~&gt; : Jump to section</div>
-                <div><span class="text-xgreen font-mono">github</span> : Open GitHub Profile</div>
-                <div><span class="text-xgreen font-mono">python</span> : Run Python script sample</div>
-                <div><span class="text-xgreen font-mono">quote</span> : Display favorite motto</div>
-                <div><span class="text-xgreen font-mono">date</span> : Show current system time</div>
-                <div><span class="text-xgreen font-mono">history</span> : Show typed commands</div>
-                <div><span class="text-xgreen font-mono">shovel</span> : Clear the snow off this page</div>
-                <div><span class="text-xgreen font-mono">snowman</span> : Build one down there</div>
-                <div><span class="text-xgreen font-mono">clear</span> : Clear terminal history</div>
-              </div>
-              <p class="text-[11px] text-xmute pt-1">Tip: ↑/↓ recall previous commands, Tab autocompletes.</p>
-            </div>
-          `;
-          break;
-
-        case 'projects':
-        case 'ls':
-          response.innerHTML = `
-            <div class="py-1 space-y-2 text-xs">
-              <p class="text-xsun font-semibold">Hosted Applications:</p>
-              <ul class="space-y-1.5 font-mono">
-                <li>1. <a href="hko_cli_terminal_web_app.html" class="text-xteal hover:underline">Kowloon Tong Time</a> - HK Observatory CLI App</li>
-                <li>2. <a href="python_idle_online_teaching_platform.html" class="text-xsun hover:underline">Py3 Practice</a> - Online Python IDLE Platform</li>
-                <li>3. <a href="macos_terminal_guestbook.html" class="text-xgold hover:underline">Chat Board</a> - GitHub Issues Guestbook</li>
-              </ul>
-              <p class="text-xmute">More experiments: type <span class="text-xorange">lab</span></p>
-            </div>
-          `;
-          break;
-
-        case 'shovel':
-          window.xmas?.shovel();
-          response.innerHTML = '<span class="text-xgreen">Path cleared. It is still snowing, though.</span>';
-          break;
-
-        case 'snowman':
-          response.innerHTML = '<span class="text-xblue">Drag on the snow below to roll a ball. Drop one on another, then add a hat. </span><a href="snowman.html" class="text-xorange hover:underline">Bigger yard</a>';
-          break;
-
-        case 'lab':
-          response.innerHTML = `
-            <div class="py-1 space-y-2 text-xs">
-              <p class="text-xorange font-semibold">Experiments (./lab/):</p>
-              <ul class="space-y-1.5 font-mono">
-                ${LAB_ITEMS.map((item, i) => `<li>${i + 1}. <a href="${item.file}" class="text-xorange hover:underline">${item.name}</a> - ${item.desc}</li>`).join('')}
-              </ul>
-            </div>
-          `;
-          break;
-
-        case 'works':
-          switchTab('works');
-          keepScroll = true;
-          response.innerHTML = `<span class="text-xblue">${(WORKS.academic || []).length} academic · ${(WORKS.dev || []).length} dev projects</span> <span class="text-xmute">— scrolled to works.md</span>`;
-          break;
-
-        case 'whoami':
-          response.innerHTML = `<span class="text-xblue">changlin</span> <span class="text-xmute">— WU Changlin, builder of small web things. Try <span class="text-xgreen">neofetch</span> for details.</span>`;
-          break;
-
-        case 'cd':
-          if (cdTarget) {
-            switchTab(cdTarget);
-            keepScroll = true;
-            response.innerHTML = `<span class="text-xgreen">Moved to ${cdTarget === 'home' ? '~' : '~/' + cdTarget}</span>`;
-          } else {
-            response.innerHTML = `<span class="text-xred">cd: no such directory: ${escapeHTML(cmd.slice(2).trim())}. Try projects, lab, about or ~</span>`;
-          }
-          break;
-
-        case 'history':
-          response.innerHTML = history.length
-            ? `<ol class="font-mono text-xs space-y-0.5">${history.map((h, i) => `<li><span class="text-xdim">${String(i + 1).padStart(3, ' ')}</span>  ${escapeHTML(h)}</li>`).join('')}</ol>`
-            : `<span class="text-xmute">No commands typed yet.</span>`;
-          break;
-
-        case 'neofetch':
-        case 'about':
-          document.getElementById('section-neofetch').scrollIntoView({ behavior: 'smooth' });
-          keepScroll = true;
-          response.innerHTML = `<span class="text-xgreen">Scrolled to neofetch details card above.</span>`;
-          break;
-
-        case 'github':
-          window.open('https://github.com/ChanglinWu', '_blank');
-          response.innerHTML = `<span class="text-xteal">Opening https://github.com/ChanglinWu in a new tab...</span>`;
-          break;
-
-        case 'python':
-        case 'python3':
-          runPythonDemo();
-          response.innerHTML = `<span class="text-xgreen">Executed main.py block above!</span>`;
-          break;
-
-        case 'quote':
-          response.innerHTML = `<span class="text-xbright italic">"Wish the best for the world!"</span>`;
-          break;
-
-        case 'date':
-          const now = new Date();
-          response.innerHTML = `<span class="text-xred">${now.toString()}</span>`;
-          break;
-
-        case 'clear':
-          cliLog.innerHTML = '';
-          showToast("Terminal screen cleared");
-          return;
-
-        default:
-          response.innerHTML = `<span class="text-xred">zsh: command not found: ${escapeHTML(cmd)}. Type '<span class="text-xteal">help</span>' for available options.</span>`;
-          break;
-      }
-
-      logItem.appendChild(response);
-      cliLog.appendChild(logItem);
-
-      // Auto scroll to bottom
-      if (!keepScroll) terminalBody.scrollTop = terminalBody.scrollHeight;
-    }
-
-    // Switch Tabs Logic
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-xbg', 'text-xink', 'border', 'border-xline');
-        btn.classList.add('text-xsoft');
-      });
-
-      const targetTab = document.getElementById(`tab-${tab}`);
-      if (targetTab) {
-        targetTab.classList.add('bg-xbg', 'text-xink', 'border', 'border-xline');
-        targetTab.classList.remove('text-xsoft');
-      }
-
-      if (tab === 'home') {
-        terminalBody.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (tab === 'about') {
-        document.getElementById('section-neofetch').scrollIntoView({ behavior: 'smooth' });
-      } else if (tab === 'projects') {
-        document.getElementById('section-projects').scrollIntoView({ behavior: 'smooth' });
-      } else if (tab === 'works') {
-        document.getElementById('section-works').scrollIntoView({ behavior: 'smooth' });
-      } else if (tab === 'lab') {
-        document.getElementById('section-lab').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    // Python Execution Simulation
-    function runPythonDemo() {
-      const outputText = document.getElementById('py-output-text');
-      outputText.innerHTML = '<span class="animate-pulse text-xsun">Executing...</span>';
-      setTimeout(() => {
-        outputText.innerHTML = 'Welcome to my GitHub page!';
-        showToast("Python script executed successfully!");
-      }, 400);
-    }
-
-    // Copy to Clipboard Utility
-    function copyToClipboard(text, message) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(message || "Copied to clipboard!"))
-          .catch(() => showToast("Failed to copy"));
-        return;
-      }
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(message || "Copied to clipboard!");
-      } catch (err) {
-        showToast("Failed to copy");
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // Toast Notification Display
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.innerText = message;
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      toast.classList.add('opacity-100');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0', 'pointer-events-none');
-      }, 2500);
-    }
-
-    // Escape HTML Helper
-    function escapeHTML(str) {
-      return str.replace(/[&<>'"]/g, 
-        tag => ({
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          "'": '&#39;',
-          '"': '&quot;'
-        }[tag] || tag)
-      );
-    }
-
-    // Window control buttons
-    let toastTimer = null;
-    document.getElementById('btn-close').addEventListener('click', () => {
-      executeCommand('clear');
-    });
-    document.getElementById('btn-minimize').addEventListener('click', () => {
-      switchTab('home');
-    });
-    document.getElementById('btn-maximize').addEventListener('click', () => {
-      const win = document.getElementById('terminal-window');
-      const max = win.classList.toggle('is-max');
-      showToast(max ? "Terminal window maximized" : "Terminal window restored");
-    });
-  </script>
-  <!-- Pixel snow: small squares on a grid, a few steps a second; still for those who ask for less motion, asleep in a hidden tab -->
-  <script>
-    (() => {
-      const c = document.getElementById('xmas-snow'), g = c.getContext('2d'), P = 4;
-      const still = matchMedia('(prefers-reduced-motion: reduce)');
-      let W = 0, H = 0, flakes = [], timer = 0;
-      const size = () => { W = c.width = Math.ceil(innerWidth / P); H = c.height = Math.ceil(innerHeight / P);
-        flakes = Array.from({ length: Math.min(130, Math.round(W * H / 420)) }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, v: .35 + (i % 3) * .25, s: i % 9 ? 1 : 2, k: Math.random() * 6 })); draw(); };
-      const draw = () => { g.clearRect(0, 0, W, H); for (const f of flakes) { g.fillStyle = f.v > .7 ? '#ffffff' : '#b9cfe6'; g.fillRect(f.x | 0, f.y | 0, f.s, f.s); } };
-      const step = () => { for (const f of flakes) { f.y += f.v; f.k += .05; f.x += Math.sin(f.k) * .3; if (f.y > H) { f.y = -2; f.x = Math.random() * W; } } draw(); };
-      const run = () => { clearInterval(timer); timer = 0; if (!document.hidden && !still.matches) timer = setInterval(step, 1000 / 14); };
-      addEventListener('resize', size); document.addEventListener('visibilitychange', run); still.addEventListener('change', run);
-      size(); run();
-    })();
-  </script>
-  <script src="assets/christmas/home.js"></script>
+  <script src="/works.js"></script>
+  <script src="/assets/js/home.js"></script>
+  <script src="/assets/christmas/christmas.js"></script><!-- Christmas -->
 </body>
 </html>

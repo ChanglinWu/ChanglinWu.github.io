@@ -1,9 +1,11 @@
-# GitHub Pages / Jekyll config
-# The homepage (index.html) and app pages are standalone HTML files without
-# front matter, so Jekyll publishes them as-is; no theme is needed.
+# GitHub Pages. The pages are plain HTML and are published as they are; these files are only for working on the site.
 title: "WU Changlin's GitHub Hub"
-description: "Terminal-style personal hub: web apps, experiments and interactive utilities."
 url: "https://changlinwu.github.io"
 
 exclude:
   - README.md
+  - package.json
+  - package-lock.json
+  - tailwind.config.js
+  - src
+  - node_modules

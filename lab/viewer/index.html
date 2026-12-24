@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Model Viewer, WU Changlin</title>
+  <meta name="description" content="Xiaojie the owl and open glTF models up close: turntable, wireframe, clay, animations, and your own GLB file.">
+  <meta name="theme-color" content="#1a2233">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://changlinwu.github.io/lab/viewer/">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/lab/lab.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="3D model"></canvas>
+  <header class="card top"><h1 id="name"></h1><p id="credit"></p></header>
+
+  <aside class="card" id="controls" data-panel="Controls">
+    <h2 data-t="look"></h2>
+    <div class="row" id="modes" role="group"><button type="button" data-mode="full"></button><button type="button" data-mode="clay"></button><button type="button" data-mode="wire"></button></div>
+    <div class="row"><button type="button" id="turn"></button><button type="button" id="reset"></button></div>
+    <label><span data-t="light"></span><input type="range" id="light" min="0.2" max="2" step="0.05" value="1"></label>
+    <label><span data-t="backdrop"></span><select id="backdrop"></select></label>
+    <div id="motion" hidden><h2 data-t="motion"></h2><div class="row"><select id="clip"></select><button type="button" id="play"></button></div></div>
+    <h2 data-t="facts"></h2>
+    <dl id="facts"></dl>
+    <div class="row"><button type="button" id="open"></button><button type="button" id="photo"></button></div>
+    <input type="file" id="file" accept=".glb,.gltf" hidden>
+    <button type="button" id="lang"></button>
+  </aside>
+
+  <nav class="card" id="models" aria-label="Models"></nav>
+  <p class="card" id="message" role="status" hidden></p>
+  <noscript>This page needs JavaScript.</noscript>
+
+  <script src="/assets/js/site.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

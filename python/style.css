@@ -1,0 +1,123 @@
+:root { --font-mono: Menlo, Consolas, "Courier New", monospace; --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+
+/* Classic Python IDLE Theme Styles */
+:root {
+    --idle-bg: #e5e7eb;
+    --idle-window-bg: #f3f4f6;
+    --idle-header-bg: linear-gradient(180deg, #000080 0%, #000066 100%);
+    --idle-header-text: #ffffff;
+    --idle-border: #9ca3af;
+    --idle-menu-bg: #f0f0f0;
+    --idle-editor-bg: #ffffff;
+    --idle-editor-fg: #000000;
+    --idle-shell-bg: #ffffff;
+    --idle-shell-prompt: #700000;
+    --idle-shell-stdout: #000000;
+    --idle-shell-stderr: #dd0000;
+    --idle-accent: #000080;
+}
+
+.dark-theme {
+    --idle-bg: #0f172a;
+    --idle-window-bg: #1e293b;
+    --idle-header-bg: linear-gradient(180deg, #312e81 0%, #1e1b4b 100%);
+    --idle-header-text: #e2e8f0;
+    --idle-border: #334155;
+    --idle-menu-bg: #1e293b;
+    --idle-editor-bg: #0f172a;
+    --idle-editor-fg: #f8fafc;
+    --idle-shell-bg: #0f172a;
+    --idle-shell-prompt: #f43f5e;
+    --idle-shell-stdout: #e2e8f0;
+    --idle-shell-stderr: #fb7185;
+    --idle-accent: #6366f1;
+}
+
+body {
+    background-color: var(--idle-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+}
+
+/* IDLE Window Frame Effect */
+.idle-window {
+    background-color: var(--idle-window-bg);
+    border: 1px solid var(--idle-border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+}
+
+.idle-titlebar {
+    background: var(--idle-header-bg);
+    color: var(--idle-header-text);
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Custom CodeMirror Styling for Python IDLE */
+.CodeMirror {
+    font-family: "Consolas", "Courier New", Courier, monospace !important;
+    font-size: 14px;
+    height: 100% !important;
+    background-color: var(--idle-editor-bg) !important;
+    color: var(--idle-editor-fg) !important;
+    border-radius: 0 0 6px 6px;
+}
+
+/* Syntax colors resembling classic Python IDLE light mode */
+body:not(.dark-theme) .cm-keyword { color: #ff7700 !important; font-weight: bold; }
+body:not(.dark-theme) .cm-string { color: #00aa00 !important; }
+body:not(.dark-theme) .cm-comment { color: #dd0000 !important; font-style: italic; }
+body:not(.dark-theme) .cm-builtin { color: #900090 !important; font-weight: bold; }
+body:not(.dark-theme) .cm-number { color: #000000 !important; }
+body:not(.dark-theme) .cm-def { color: #0000ff !important; font-weight: bold; }
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(100,100,100,0.3);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100,100,100,0.5);
+}
+
+/* Shell Console Output */
+.shell-output {
+    font-family: "Consolas", "Courier New", Courier, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.shell-stdout { color: var(--idle-shell-stdout); }
+.shell-stderr { color: var(--idle-shell-stderr); font-weight: 500; }
+.shell-prompt { color: var(--idle-shell-prompt); font-weight: bold; }
+
+
+.shell-output, #lesson-desc, #lesson-tips, #lesson-objectives { user-select: text; }
+
+/* Three columns that fill the window; on a small screen one after the other, and the page scrolls. */
+@media (min-width: 768px) { html, body { height: 100%; overflow: hidden; } }
+@media (max-width: 767px) {
+    body { height: auto; min-height: 100dvh; padding-bottom: 56px; }
+    main { overflow: visible !important; }
+    main > section { flex: none !important; }
+    main > section:nth-child(2) { height: 60vh; }
+    main > section:nth-child(3) > div { height: 45vh; }
+}
+@media (max-width: 767px) {
+    header > div { flex-wrap: wrap; }
+    header button { white-space: nowrap; }
+}

@@ -1,0 +1,19 @@
+/* Shared by the pages below the homepage: the way back, and the switch for control panels on small screens (assets/js/site.js adds both). */
+.site-home, .site-panels {
+  position: fixed; bottom: 12px; z-index: 60; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px 0 9px;
+  border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: rgb(17 17 27 / .82); color: #cdd6f4;
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; text-shadow: none; cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.site-home { left: 12px; }
+.site-panels { right: 12px; display: none; }
+.site-home:hover, .site-panels:hover { background: #313244; }
+.site-home:focus-visible, .site-panels:focus-visible { outline: 2px solid #89dceb; outline-offset: 2px; }
+.site-home svg, .site-panels svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 767px) {
+  .site-panels { display: inline-flex; }
+  [data-panel]:not(.is-shown) { display: none !important; }
+  [data-panel].is-shown { left: 12px !important; right: 12px !important; width: auto !important; max-height: calc(100dvh - 9rem) !important; }
+}
+@media print { .site-home, .site-panels { display: none; } }

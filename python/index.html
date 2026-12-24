@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python IDLE - WebAssembly 交互式 Python 教学平台</title>
+    <meta name="description" content="In-browser Python (Pyodide) IDLE with NumPy & Matplotlib lessons, no install needed.">
+    <meta name="theme-color" content="#1e1e2e">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+
+  <link rel="canonical" href="https://changlinwu.github.io/python/">
+  <link rel="stylesheet" href="/assets/css/tw.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex flex-col text-gray-800">
+
+    <!-- ==================== TOP NAVIGATION / IDLE MENU BAR ==================== -->
+    <header class="bg-gray-200 dark:bg-gray-800 border-b border-gray-400 dark:border-gray-700 select-none flex-none">
+        <!-- Top App Title & Window Buttons -->
+        <div class="idle-titlebar">
+            <div class="flex items-center gap-2">
+                <i class="fa-brands fa-python text-yellow-400 text-lg"></i>
+                <span>Python 3.12 IDLE - WebAssembly 交互式学习平台 (NumPy & Matplotlib)</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <span id="pyodide-status" class="bg-yellow-500 text-black px-2 py-0.5 rounded font-mono font-semibold animate-pulse">
+                    <i class="fa-solid fa-spinner fa-spin mr-1"></i>正在加载 Pyodide 引擎...
+                </span>
+                <button type="button" data-do="toggleTheme" class="hover:bg-white/20 px-2 py-0.5 rounded text-white text-xs transition">
+                    <i class="fa-solid fa-circle-half-stroke mr-1"></i><span id="theme-btn-text">暗黑模式</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Bar Items -->
+        <div class="flex items-center gap-1 px-2 py-1 text-xs bg-gray-100 dark:bg-gray-900 border-b border-gray-300 dark:border-gray-800 text-gray-700 dark:text-gray-300">
+            <!-- Run Module Button -->
+            <button type="button" data-do="runPythonScript" class="flex items-center gap-1.5 px-3 py-1 bg-green-600 hover:bg-green-700 text-white font-semibold rounded shadow-sm transition">
+                <i class="fa-solid fa-play"></i>
+                <span>运行程序 (Run Module - F5)</span>
+            </button>
+
+            <!-- Load Sample Code -->
+            <button type="button" data-do="loadCurrentLessonCode" class="flex items-center gap-1.5 px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded shadow-sm transition ml-2">
+                <i class="fa-solid fa-code"></i>
+                <span>载入本课示例代码</span>
+            </button>
+
+            <!-- Solution Check -->
+            <button type="button" data-do="verifyLessonSolution" class="flex items-center gap-1.5 px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded shadow-sm transition">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>校验代码作业</span>
+            </button>
+
+            <!-- Reset Code -->
+            <button type="button" data-do="resetEditorCode" class="flex items-center gap-1 px-2 py-1 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300">
+                <i class="fa-solid fa-rotate-left"></i> 重置代码
+            </button>
+
+            <!-- Clear Console -->
+            <button type="button" data-do="clearShellConsole" class="flex items-center gap-1 px-2 py-1 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300">
+                <i class="fa-solid fa-eraser"></i> 清空 Shell
+            </button>
+
+            <div class="ml-auto flex items-center gap-2 text-gray-500 text-xs pr-2">
+                <span class="hidden md:inline"><i class="fa-solid fa-keyboard mr-1"></i>快捷键: <kbd class="px-1 bg-gray-200 dark:bg-gray-700 rounded border border-gray-400">F5</kbd> 运行</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN THREE-COLUMN WORKSPACE ==================== -->
+    <main class="flex-1 flex flex-col md:flex-row p-2 gap-2 overflow-hidden bg-gray-300 dark:bg-gray-950">
+
+        <!-- LEFT PANEL: LESSON CURRICULUM & INSTRUCTIONS -->
+        <section class="w-full md:w-80 flex flex-col idle-window overflow-hidden flex-none">
+            <!-- Lesson Header -->
+            <div class="idle-titlebar">
+                <span><i class="fa-solid fa-book-open mr-1.5"></i>课程指南 & 任务划分</span>
+                <span id="lesson-progress-badge" class="bg-blue-500 text-white text-[10px] px-1.5 py-0.5 rounded">课程 1/5</span>
+            </div>
+
+            <div class="p-3 bg-gray-100 dark:bg-gray-900 border-b border-gray-300 dark:border-gray-800">
+                <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">选择学习章节:</label>
+                <select id="lesson-select" class="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 dark:text-gray-100">
+                    <option value="0">1. NumPy 基础：数组创建与切片</option>
+                    <option value="1">2. NumPy 矩阵重构与统计计算</option>
+                    <option value="2">3. Matplotlib 基础折线图与样式</option>
+                    <option value="3">4. 数据散点图与频率直方图</option>
+                    <option value="4">5. 综合实战：多子图布局与热力图</option>
+                </select>
+            </div>
+
+            <!-- Lesson Details & Objectives Container -->
+            <div class="flex-1 overflow-y-auto p-3 text-xs space-y-3 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+                <div>
+                    <h3 id="lesson-title" class="text-sm font-bold text-blue-700 dark:text-blue-400 border-b pb-1 mb-1 border-gray-200 dark:border-gray-800">
+                        <!-- Dynamic Title -->
+                    </h3>
+                    <p id="lesson-desc" class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <!-- Dynamic Description -->
+                    </p>
+                </div>
+
+                <div class="bg-blue-50 dark:bg-blue-950/40 p-2.5 rounded border border-blue-200 dark:border-blue-900">
+                    <h4 class="font-bold text-blue-900 dark:text-blue-300 mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-list-check"></i> 学习目标与实践任务：
+                    </h4>
+                    <ul id="lesson-objectives" class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                        <!-- Dynamic Objectives -->
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50 dark:bg-amber-950/30 p-2.5 rounded border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-300">
+                    <h4 class="font-bold mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-lightbulb"></i> 提示与操作诀窍：
+                    </h4>
+                    <p id="lesson-tips" class="leading-relaxed">
+                        <!-- Dynamic Tips -->
+                    </p>
+                </div>
+
+                <!-- Solution Verification Result Banner -->
+                <div id="solution-banner" class="hidden p-3 rounded text-xs font-semibold transition-all">
+                    <!-- Status message will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER PANEL: PYTHON IDLE SCRIPT EDITOR -->
+        <section class="flex-1 flex flex-col idle-window min-w-0">
+            <div class="idle-titlebar">
+                <div class="flex items-center gap-2">
+                    <i class="fa-regular fa-file-code"></i>
+                    <span id="editor-filename">script_module.py - IDLE Editor</span>
+                </div>
+                <div class="text-[11px] opacity-80">
+                    <span>Python 语法高亮 | 自动 4 空格缩进</span>
+                </div>
+            </div>
+
+            <!-- CodeMirror Target Container -->
+            <div class="flex-1 relative overflow-hidden bg-white dark:bg-gray-900">
+                <textarea id="python-editor"></textarea>
+            </div>
+
+            <!-- Editor Bottom Status Bar -->
+            <div class="px-3 py-1 bg-gray-100 dark:bg-gray-800 border-t border-gray-300 dark:border-gray-700 text-[11px] text-gray-600 dark:text-gray-400 flex justify-between items-center">
+                <span id="editor-cursor-pos">行 1, 列 1</span>
+                <span>按 <kbd class="px-1 bg-gray-200 dark:bg-gray-700 rounded border border-gray-400">F5</kbd> 直接运行当前文件</span>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: IDLE SHELL CONSOLE & MATPLOTLIB FIGURE VIEWER -->
+        <section class="w-full md:w-96 flex flex-col gap-2 flex-none">
+
+            <!-- RIGHT TOP: PYTHON IDLE REPL SHELL -->
+            <div class="h-1/2 flex flex-col idle-window overflow-hidden">
+                <div class="idle-titlebar">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-terminal text-green-400"></i>
+                        <span>Python 3.12 Shell (交互式终端)</span>
+                    </div>
+                    <button type="button" data-do="clearShellConsole" title="清空 Console" class="hover:bg-white/20 px-1.5 py-0.5 rounded text-xs">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+
+                <div id="shell-container" class="flex-1 p-2 overflow-y-auto bg-white dark:bg-gray-950 font-mono text-xs shell-output border-b border-gray-300 dark:border-gray-800">
+                    <div class="text-blue-800 dark:text-blue-400 font-bold mb-1">Python 3.12 (Pyodide 0.26.2)</div>
+                    <div id="shell-logs"></div>
+                </div>
+
+                <!-- Interactive Shell Input Prompt -->
+                <div class="flex items-center px-2 py-1 bg-gray-100 dark:bg-gray-900 font-mono text-xs border-t border-gray-200 dark:border-gray-800">
+                    <span class="shell-prompt mr-1 select-none">&gt;&gt;&gt;</span>
+                    <input type="text" id="shell-input" placeholder="在此输入单行 Python 指令按 Enter 执行..." class="flex-1 bg-transparent focus:outline-none text-gray-800 dark:text-gray-100">
+                </div>
+            </div>
+
+            <!-- RIGHT BOTTOM: MATPLOTLIB FIGURE VIEWER -->
+            <div class="h-1/2 flex flex-col idle-window overflow-hidden">
+                <div class="idle-titlebar">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-chart-line fa-solid text-amber-300"></i>
+                        <span>Matplotlib 图表渲染面板 (Plots)</span>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs">
+                        <button type="button" data-do="downloadCurrentPlot" title="下载当前图像" class="hover:bg-white/20 px-1.5 py-0.5 rounded">
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+                        <button type="button" data-do="clearPlots" title="清空图表历史" class="hover:bg-white/20 px-1.5 py-0.5 rounded">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="plot-container" class="flex-1 p-2 bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center overflow-auto relative">
+                    <!-- Placeholder when no plot is generated -->
+                    <div id="plot-empty-state" class="text-center text-gray-400 dark:text-gray-600 p-4">
+                        <i class="fa-solid fa-chart-pie text-4xl mb-2 opacity-50"></i>
+                        <p class="text-xs">暂无生成的图形。<br>在代码中调用 <code class="bg-gray-200 dark:bg-gray-800 px-1 rounded">plt.show()</code> 即可在此实时显示！</p>
+                    </div>
+                    <!-- Dynamically rendered images go here -->
+                    <div id="plot-gallery" class="w-full h-full flex flex-col items-center gap-3"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: FULLSCREEN IMAGE ZOOM ==================== -->
+    <div id="image-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex flex-col items-center justify-center p-4">
+        <div class="relative bg-white dark:bg-gray-900 p-2 rounded-lg max-w-4xl max-h-[90vh] flex flex-col items-center">
+            <button type="button" data-do="closePlotModal" class="absolute -top-3 -right-3 bg-red-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold shadow-lg hover:bg-red-700">
+                &times;
+            </button>
+            <img id="modal-plot-img" src="" class="max-w-full max-h-[80vh] object-contain rounded border border-gray-300 dark:border-gray-700">
+            <div class="mt-2 flex gap-3">
+                <a id="modal-download-btn" href="" download="matplotlib_figure.png" class="px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded hover:bg-blue-700 transition">
+                    <i class="fa-solid fa-download mr-1"></i>下载高清 PNG
+                </a>
+            </div>
+        </div>
+    </div>
+
+  <script src="/assets/js/site.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

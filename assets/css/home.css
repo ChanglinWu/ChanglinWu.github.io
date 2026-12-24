@@ -1,0 +1,60 @@
+/* The homepage. Colours: a value for night and one for day under one name (R G B); assets/js/theme.js sets .day by the visitor's clock. */
+:root { color-scheme: dark; --xbg: 20 35 63; --xpanel: 15 27 51; --xhead: 11 20 40; --xout: 11 20 40; --xline: 42 66 112; --xedge: 63 93 146; --xgrip: 85 119 173; --xink: 247 242 230; --xbright: 255 243 220; --xbody: 213 222 236; --xsoft: 185 201 224; --xmute: 157 176 205; --xdim: 143 164 196; --xgreen: 127 212 149; --xblue: 142 197 242; --xteal: 169 227 239; --xgold: 255 215 106; --xsun: 255 215 106; --xred: 255 154 141; --xorange: 255 176 114; }
+:root.day { color-scheme: light; --xbg: 253 250 242; --xpanel: 244 238 224; --xhead: 234 226 207; --xout: 234 226 207; --xline: 217 206 182; --xedge: 185 169 135; --xgrip: 160 142 105; --xink: 34 48 77; --xbright: 20 33 59; --xbody: 51 66 95; --xsoft: 70 84 112; --xmute: 79 93 120; --xdim: 82 95 121; --xgreen: 27 98 56; --xblue: 29 84 136; --xteal: 17 90 102; --xgold: 122 77 0; --xsun: 122 77 0; --xred: 163 44 37; --xorange: 140 63 12; }
+:root { --font-mono: "Fira Code", ui-monospace, Menlo, monospace; --font-sans: var(--font-mono); }
+
+body {
+  font-family: 'Fira Code', monospace;
+  background: #0b1730;
+  color: rgb(var(--xink));
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--xpanel));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--xedge));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--xgrip));
+}
+
+/* Terminal Blinking Cursor */
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background-color: rgb(var(--xgreen));
+  vertical-align: middle;
+  animation: blink 1s step-start infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.terminal-window {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(137, 220, 235, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  height: 88vh;   /* fallback */
+  height: 88dvh;  /* respects mobile browser toolbars */
+  max-height: 900px;
+}
+/* Maximized state (green button) */
+.terminal-window.is-max {
+  max-width: 100%;
+  height: calc(100vh - 1.5rem);
+  height: calc(100dvh - 1.5rem);
+  max-height: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+#avatar { width: 120px; height: 130px; background: url(/assets/img/owl.svg) 0 0 / 200% 100%; image-rendering: pixelated; animation: blink 4.2s step-end infinite; }
+@keyframes blink { 94% { background-position-x: 100%; } }

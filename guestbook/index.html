@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guestbook Terminal - ChanglinWu</title>
+    <meta name="description" content="Terminal-style guestbook for WU Changlin's site, powered by GitHub Issues.">
+    <meta name="theme-color" content="#1e1e2e">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+  <link rel="canonical" href="https://changlinwu.github.io/guestbook/">
+  <link rel="stylesheet" href="/assets/css/tw.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen p-3 sm:p-6 flex flex-col justify-between items-center custom-scrollbar selection:bg-cat-mauve selection:text-cat-crust">
+
+    <!-- Top Floating Quick Header -->
+    <header class="w-full max-w-4xl mb-4 flex items-center justify-between text-xs text-cat-subtext">
+        <div class="flex items-center gap-2">
+            <i class="fa-brands fa-github text-base text-cat-text"></i>
+            <span>Repo: <strong class="text-cat-teal">ChanglinWu/ChanglinWu.github.io</strong></span>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="https://github.com/ChanglinWu/ChanglinWu.github.io/issues" target="_blank" rel="noopener noreferrer"
+               class="hover:text-cat-mauve transition flex items-center gap-1">
+               <i class="fa-solid fa-arrow-up-right-from-square"></i> GitHub Issues 网页版
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Terminal Container -->
+    <div class="mac-window w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col my-auto border border-cat-overlay">
+
+        <!-- macOS Terminal Header / Window Controls -->
+        <div class="bg-cat-mantle px-4 py-3 border-b border-cat-surface flex items-center justify-between select-none">
+            <div class="flex items-center space-x-2" aria-hidden="true"><span class="w-3.5 h-3.5 rounded-full bg-cat-red"></span><span class="w-3.5 h-3.5 rounded-full bg-cat-yellow"></span><span class="w-3.5 h-3.5 rounded-full bg-cat-green"></span></div>
+
+
+            <!-- Terminal Title -->
+            <div class="text-xs font-semibold text-cat-subtext flex items-center gap-2">
+                <i class="fa-solid fa-terminal text-cat-green"></i>
+                <span>changlinwu@macbook-pro: ~/guestbook.sh</span>
+            </div>
+
+            <!-- Right Status Badge -->
+            <div class="flex items-center gap-2 text-[11px] text-cat-subtext">
+                <span class="inline-block w-2 h-2 rounded-full bg-cat-green"></span>
+                <span class="hidden sm:inline">Backend: Issues API</span>
+            </div>
+        </div>
+
+        <!-- Terminal Body Area -->
+        <div class="p-4 sm:p-6 space-y-6">
+
+            <!-- Banner / CLI Prompt -->
+            <div class="space-y-2 bg-cat-mantle p-4 rounded-xl border border-cat-surface">
+                <div class="flex items-center text-xs text-cat-subtext">
+                    <span class="text-cat-green font-bold mr-2">guestbook@localhost:~$</span>
+                    <span class="break-all">./fetch_comments.sh --repo=ChanglinWu/ChanglinWu.github.io</span>
+                </div>
+                <h1 class="text-lg sm:text-xl font-bold text-cat-mauve flex items-center gap-2 pt-1">
+                    💬 留言板
+                </h1>
+                <p class="text-xs text-cat-subtext leading-relaxed font-sans">
+                    留言保存在本站仓库的 GitHub Issues 中，所有人都能看到。点击「写留言」会跳转到 GitHub（需登录 GitHub 账号），写几句话提交即可。
+                </p>
+
+                <!-- Quick Actions Bar -->
+                <div class="pt-2 flex flex-wrap items-center gap-2">
+                    <a id="new-issue-btn" href="https://github.com/ChanglinWu/ChanglinWu.github.io/issues/new" target="_blank" rel="noopener noreferrer"
+                       class="bg-cat-mauve hover:bg-opacity-90 text-cat-crust font-semibold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-pen"></i> 写留言
+                    </a>
+                    <button type="button" id="refresh" class="bg-cat-surface hover:bg-cat-overlay text-cat-text px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+                        <i id="sync-icon" class="fa-solid fa-rotate"></i> 刷新
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages heading -->
+            <div class="flex items-center justify-between border-b border-cat-surface pb-2 text-xs font-semibold">
+                <span class="text-cat-mauve flex items-center gap-2"><i class="fa-solid fa-comments"></i> 留言 (<span id="issues-count">0</span>)</span>
+                <a href="https://github.com/ChanglinWu/ChanglinWu.github.io/issues?q=is%3Aissue+in%3Atitle+Guestbook" target="_blank" rel="noopener" class="text-cat-subtext hover:text-cat-text font-normal">在 GitHub 查看全部 ↗</a>
+            </div>
+
+            <!-- Tab 1: Real-time REST API GitHub Issues Feed -->
+            <section id="tab-issues" class="space-y-4">
+                <div id="issues-list" class="space-y-3">
+                    <!-- Loading state -->
+                    <div id="loading-spinner" class="text-center py-10 text-cat-subtext space-y-2">
+                        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-cat-mauve"></i>
+                        <p class="text-xs">正在通过 API 实时读取 GitHub Issues 数据...</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Terminal Footer Bar -->
+        <div class="bg-cat-mantle px-4 py-2.5 border-t border-cat-surface flex flex-col sm:flex-row items-center justify-between text-[11px] text-cat-subtext gap-2">
+            <div class="flex items-center gap-2 font-mono">
+                <span class="text-cat-mauve">➜</span>
+                <span id="status">正在读取</span>
+                <span class="text-cat-surface">|</span>
+                <span id="last-updated">更新于: -</span>
+            </div>
+            <div class="flex items-center gap-3 font-sans">
+                <span>Made for <a href="https://github.com/ChanglinWu" target="_blank" class="text-cat-teal hover:underline font-mono">ChanglinWu</a></span>
+            </div>
+        </div>
+
+    </div>
+
+  <script src="/assets/js/site.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

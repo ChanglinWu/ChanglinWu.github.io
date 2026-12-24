@@ -1,0 +1,9 @@
+{
+  "name": "changlinwu.github.io",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/css/tw.css --minify",
+    "check": "node src/check.mjs"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}

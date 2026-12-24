@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Room, WU Changlin</title>
+  <meta name="description" content="A small 3D room on a winter evening. Its computer runs a snowman game.">
+  <meta name="theme-color" content="#11182a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://changlinwu.github.io/lab/room/">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/lab/lab.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+  <canvas id="view" aria-label="A room with a desk, a bookshelf, a pinboard, a postbox, a Christmas tree and an owl"></canvas>
+  <div class="card top" id="title"><h1>Winter room</h1><p>Drag to look round. Click things.</p></div>
+  <nav class="card" id="things" aria-label="Things in the room">
+    <button type="button" data-open="computer">Computer</button><button type="button" data-open="about">Books</button><button type="button" data-open="projects">Pinboard</button><button type="button" data-open="contact">Postbox</button>
+  </nav>
+  <div id="tag" class="card" aria-hidden="true"></div>
+  <aside id="panel" class="card" role="dialog" aria-labelledby="panel-title" hidden><button type="button" id="close" aria-label="Close">Close</button><h2 id="panel-title"></h2><div id="panel-body"></div></aside>
+  <div id="monitor" hidden><iframe title="Build a snowman"></iframe></div>
+  <button type="button" id="leave" hidden>Leave the computer</button>
+  <div class="wait" id="wait">Lighting the room</div>
+  <noscript>This page needs JavaScript.</noscript>
+
+  <script src="/assets/js/site.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
