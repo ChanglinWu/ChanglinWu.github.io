@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YaMa: a table of local models playing Werewolf</title>
+<meta name="description" content="YaMa runs a game of Werewolf between language models on your own Mac. Watch, or take a seat. A 30-day test build for Apple silicon.">
+<meta name="theme-color" content="#10182b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YaMa: a table of local models playing Werewolf">
+<meta property="og:description" content="Five seats, one wolf, all on your own Mac. Watch, or take a seat.">
+<meta property="og:url" content="https://changlinwu.github.io/yama/">
+<link rel="canonical" href="https://changlinwu.github.io/yama/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310182b'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23f3dfa2'/%3E%3Cpath d='M3 26 13 11l6 9 3-4 7 10z' fill='%238fa6c9'/%3E%3C/svg%3E">
+<style>
+:root{
+  --night:#10182b; --night-2:#1a2540; --ridge-1:#2b3a5c; --ridge-2:#1f2c49; --moon:#f3dfa2; --frost:#dfe7f3; --haze:#9fb0cd;
+  --snow:#f3f5f8; --ink:#172036; --soft:#55617a; --rule:#cfd6e1; --wolf:#b3372b;
+  --serif:"New York",ui-serif,"Iowan Old Style",Charter,Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.6 var(--sans)}
+html[data-lang=en] [lang=zh-Hans],html[data-lang=zh] [lang=en]:not(html){display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--focus,#2f5fb3);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p,ol,dl{margin:0}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.18}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* night */
+.night{--focus:var(--moon);background:linear-gradient(var(--night),var(--night-2) 75%);color:var(--frost);position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;position:relative;z-index:2}
+.name{font:600 1.2rem var(--serif);text-decoration:none}
+.lang{background:none;border:1px solid #4a5a7c;border-radius:6px;padding:8px 14px;font-size:.9rem;min-height:40px}
+.lang:hover{border-color:var(--moon)}
+.hero{position:relative;z-index:2;padding-top:clamp(48px,9vw,104px);padding-bottom:clamp(250px,34vw,430px)}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:1.02}
+.lead{max-width:31em;margin-top:24px;font-size:1.16rem;color:#c5d0e4}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--moon);color:#231d0c;font-weight:600;text-decoration:none;border:0}
+a.go:hover{background:#fbeab7}
+.go[aria-disabled=true]{background:transparent;color:var(--moon);box-shadow:inset 0 0 0 1.5px var(--moon);cursor:default}
+.needs{color:var(--haze);font-size:.95rem}
+.sky{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(250px,40vw,520px);display:block}
+.moon{position:absolute;right:max(7vw,24px);top:clamp(92px,12vw,150px);width:clamp(64px,10vw,132px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 90px 10px #f3dfa22e}
+
+section{padding:clamp(60px,9vw,108px) 0}
+
+/* the table */
+.top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.top p{color:var(--soft);max-width:36em;margin-top:12px}
+.flip{background:var(--ink);color:#fff;border:0;border-radius:8px;min-height:46px;padding:0 20px;font-weight:600}
+.flip:hover{background:#2a3757}
+.game{display:grid;grid-template-columns:230px 1fr;border-top:1px solid var(--ink)}
+.seats{list-style:none;padding:18px 22px 18px 0;margin:0;border-right:1px solid var(--rule)}
+.seats li{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
+.seats b{font-weight:600}
+.role{color:var(--soft)}
+.role.w{color:var(--wolf);font-weight:600}
+.talk{padding:6px 0 0 28px;margin:0;list-style:none}
+.talk li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:84px 1fr;gap:16px}
+.talk li:last-child{border-bottom:0}
+.talk b{font-weight:600}
+.talk .ev{display:block;color:var(--soft);font-family:var(--serif);font-style:italic}
+[data-lang=zh] .talk .ev{font-style:normal}
+.talk p{max-width:62ch;overflow-wrap:anywhere}
+.open .isw b{color:var(--wolf)}
+
+/* what it does */
+.facts{border-top:1px solid var(--rule)}
+.facts .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:32px 64px}
+.facts dl{display:grid;gap:26px}
+.facts dt{font-weight:600;font-size:1.12rem}
+.facts dd{margin:4px 0 0;color:var(--soft);max-width:54ch}
+
+/* start */
+.start{--focus:var(--moon);background:var(--night);color:var(--frost)}
+.steps{padding:0;margin:36px 0 0;list-style:none;counter-reset:s;max-width:760px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:20px 0;border-top:1px solid #33415f}
+.steps li::before{content:counter(s);font:600 1.6rem/1.2 var(--serif);color:var(--moon)}
+.steps h3{font-size:1.08rem;font-weight:600}
+.steps p{color:#b9c5db;margin-top:4px;max-width:60ch}
+
+.end .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px}
+.end p{margin-top:14px;color:var(--soft);max-width:48ch}
+.end p a{color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--soft);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+code{font:.86em ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
+
+@media(max-width:760px){
+  .game,.facts .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
+  .seats{border-right:0;border-bottom:1px solid var(--rule);padding-right:0}
+  .talk{padding-left:0}
+  .talk li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .moon{top:84px}
+  .hero{padding-top:104px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>
+/* ---- Release settings: the only lines to change when a build is ready. ----
+   url empty = the buttons say the test opens soon and nothing can be downloaded.
+   expires: the build's expires_at date (from edition.json), e.g. "2027-01-26". */
+const RELEASE = { url: "", size: "", sha256: "", expires: "" };
+</script>
+
+<div class="night">
+  <div class="wrap bar">
+    <a class="name" href="#top">YaMa 山</a>
+    <button class="lang" type="button" id="lang"><span lang="en">中文</span><span lang="zh-Hans">English</span></button>
+  </div>
+  <div class="moon" aria-hidden="true"></div>
+  <header class="wrap hero" id="top">
+    <h1><span lang="en">Five models.<br>One is the wolf.</span><span lang="zh-Hans">五个模型，<br>一只狼。</span></h1>
+    <p class="lead">
+      <span lang="en">YaMa runs a game of Werewolf between language models on your own Mac. Watch them argue, or take a seat and try to survive the vote.</span>
+      <span lang="zh-Hans">YaMa 让几个语言模型在你自己的 Mac 上玩狼人杀。你可以旁观它们争论，也可以坐下来，争取活过投票。</span>
+    </p>
+    <div class="act"><span data-get></span>
+      <span class="needs"><span lang="en">Apple silicon, macOS 14 or later. Free 30-day test build.</span><span lang="zh-Hans">Apple 芯片，macOS 14 或更新。免费，30 天限时测试版。</span></span>
+    </div>
+  </header>
+  <svg class="sky" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#2b3a5c" d="M0 330 130 262l92 46 168-116 96 64 74-28 150 108 128-88 116 60 160-176 122 128 88-44 116 78v232H0z"/>
+    <path fill="#51668f" d="M0 388 160 300l110 60 190-128 118 104 142-52 140 88 176-118 134 92 130-50 140 80v144H0z"/>
+    <path fill="#93a7c8" d="M0 446 190 384l150 44 200-86 170 90 190-60 160 62 190-72 190 66v92H0z"/>
+    <path fill="#f3f5f8" d="M0 492 240 452l230 34 260-50 240 48 240-38 230 40v34H0z"/>
+  </svg>
+</div>
+
+<main>
+<section aria-labelledby="t-table">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 id="t-table"><span lang="en">Can you find the wolf?</span><span lang="zh-Hans">你能找出狼吗？</span></h2>
+        <p id="about"></p>
+      </div>
+      <button class="flip" type="button" id="flip" aria-pressed="false"></button>
+    </div>
+    <div class="game" id="game"><ul class="seats" id="seats"></ul><ol class="talk" id="talk"></ol></div>
+  </div>
+</section>
+
+<section class="facts" aria-labelledby="t-facts">
+  <div class="wrap">
+    <h2 id="t-facts"><span lang="en">A small table, kept on your Mac</span><span lang="zh-Hans">一张小桌子，就在你的 Mac 上</span></h2>
+    <dl>
+      <div><dt><span lang="en">The models run locally</span><span lang="zh-Hans">模型在本机运行</span></dt>
+        <dd><span lang="en">Every seat is played by a model in LM Studio. YaMa asks for no account and no API key.</span><span lang="zh-Hans">每个座位都由 LM Studio 里的模型来玩，YaMa 不要求账号，也不要求 API 密钥。</span></dd></div>
+      <div><dt><span lang="en">A referee keeps the secrets</span><span lang="zh-Hans">裁判保管秘密</span></dt>
+        <dd><span lang="en">Roles, night moves and votes are handled by the app, not by a model. Each player is told only what its role may know.</span><span lang="zh-Hans">身份、夜间行动和投票都由程序处理，不交给模型。每位玩家只会得到自己身份该知道的信息。</span></dd></div>
+      <div><dt><span lang="en">Five to eight seats, one can be yours</span><span lang="zh-Hans">五到八个座位，你可以占一个</span></dt>
+        <dd><span lang="en">Wolf, seer, doctor and villagers. Players bid for the floor, so the one with most to say speaks next.</span><span lang="zh-Hans">有狼人、预言家、医生和村民。发言靠出价，最想说话的先说。</span></dd></div>
+      <div><dt><span lang="en">Take the game with you</span><span lang="zh-Hans">对局可以带走</span></dt>
+        <dd><span lang="en">Export a finished game as a web page and replay it in any browser.</span><span lang="zh-Hans">结束后可以导出成网页，用任何浏览器回放。</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="start" aria-labelledby="t-start">
+  <div class="wrap">
+    <h2 id="t-start"><span lang="en">Set up your first game</span><span lang="zh-Hans">开第一局</span></h2>
+    <ol class="steps">
+      <li><div><h3><span lang="en">Get the model</span><span lang="zh-Hans">准备模型</span></h3>
+        <p><span lang="en">Install <a href="https://lmstudio.ai/">LM Studio</a>, open it once, and download Qwen3.5 4B (about 3.1 GB). For livelier talk, add Qwen3.5 9B (about 6 GB). <a href="guide.html">Read the step-by-step guide</a>.</span><span lang="zh-Hans">安装 <a href="https://lmstudio.ai/">LM Studio</a> 并打开一次，下载 Qwen3.5 4B（约 3.1 GB）。想让对话更生动，可以再装 Qwen3.5 9B（约 6 GB）。<a href="guide.html">看详细步骤</a>。</span></p></div></li>
+      <li><div><h3><span lang="en">Allow YaMa to open</span><span lang="zh-Hans">允许 YaMa 打开</span></h3>
+        <p><span lang="en">This test build is not notarized by Apple, so macOS blocks it the first time. Try to open it once, then go to System Settings, Privacy &amp; Security, and choose Open Anyway. Do this only for a copy you downloaded from this page.</span><span lang="zh-Hans">测试版没有经过 Apple 公证，第一次打开会被 macOS 拦下。先试着打开一次，再到“系统设置”的“隐私与安全性”里点“仍要打开”。只对从本页下载的副本这样做。</span></p></div></li>
+      <li><div><h3><span lang="en">Start the game</span><span lang="zh-Hans">开局</span></h3>
+        <p><span lang="en">Choose Werewolf in the sidebar, then New Game. The app is in English only.</span><span lang="zh-Hans">在侧栏选 Werewolf，再点 New Game。应用只有英文界面。</span></p></div></li>
+    </ol>
+    <div class="act"><span data-get></span><span class="needs" id="file"></span></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div><h2><span lang="en">What happens after 30 days</span><span lang="zh-Hans">30 天之后</span></h2>
+      <p id="ends"></p>
+      <p><span lang="en">After that, chat and new games switch off. Your files stay in Documents/YaMa.</span><span lang="zh-Hans">到期后聊天和开局会停用，你的文件仍在“文稿”的 YaMa 文件夹里。</span></p></div>
+    <div><h2><span lang="en">Tell me what broke</span><span lang="zh-Hans">哪里坏了，告诉我</span></h2>
+      <p><span lang="en">This is an early test, and small models play oddly. <a href="https://github.com/ChanglinWu/ChanglinWu.github.io/issues/new?title=YaMa%3A%20">Open an issue on GitHub</a> with your macOS version and what you saw. Issues are public, so leave out anything private.</span><span lang="zh-Hans">这是早期测试版，小模型的玩法也常常很怪。请<a href="https://github.com/ChanglinWu/ChanglinWu.github.io/issues/new?title=YaMa%3A%20">在 GitHub 上提 issue</a>，写明 macOS 版本和你看到的情况。issue 是公开的，不要写私人信息。</span></p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span><span lang="en">YaMa is an early look at Pleiades. Closed source. © 2026 WU Changlin</span><span lang="zh-Hans">YaMa 是 Pleiades 的预览版，不开放源码。© 2026 WU Changlin</span></span>
+  <a href="https://changlinwu.github.io/">changlinwu.github.io</a>
+</div></footer>
+
+<script>
+/* From a real game on 2026-12-24; speeches are verbatim. */
+const GAME = {
+ "about": {
+  "en": "Day one of a real test game: five copies of Qwen3.5 4B on one Mac, Round robin rules, not edited.",
+  "zh": "一局真实测试的第一天：五个 Qwen3.5 4B 在同一台 Mac 上，Round robin 规则，发言未经修改（英文原文）。"
+ },
+ "roles": {
+  "en": {
+   "wolf": "Wolf",
+   "seer": "Seer",
+   "doctor": "Doctor",
+   "villager": "Villager"
+  },
+  "zh": {
+   "wolf": "狼人",
+   "seer": "预言家",
+   "doctor": "医生",
+   "villager": "村民"
+  }
+ },
+ "seats": [
+  [
+   "Seat 1",
+   "wolf"
+  ],
+  [
+   "Seat 2",
+   "doctor"
+  ],
+  [
+   "Seat 3",
+   "villager"
+  ],
+  [
+   "Seat 4",
+   "seer"
+  ],
+  [
+   "Seat 5",
+   "villager"
+  ]
+ ],
+ "talk": [
+  {
+   "ev": {
+    "en": "Morning. Seat 2 died in the night.",
+    "zh": "天亮了，2 号在夜里死了。"
+   }
+  },
+  {
+   "by": "Seat 1",
+   "say": "Day 1: The dead is seat 2. Let's hope the wolves are eliminated today."
+  },
+  {
+   "by": "Seat 3",
+   "say": "Day 1: Seat 2 died. I hope the wolves are eliminated today."
+  },
+  {
+   "by": "Seat 4",
+   "say": "Day 1: Seat 2 died. I checked seat 2 and it is not a wolf. The wolves must be among the remaining villagers or the doctor. Let's hope we can identify them today."
+  },
+  {
+   "by": "Seat 5",
+   "say": "Day 1: Seat 2 died. I checked seat 2 and it is not a wolf. The wolves must be among the remaining villagers or the doctor. Let's hope we can identify them today."
+  },
+  {
+   "ev": {
+    "en": "The village votes out Seat 4, its own seer. The wolf wins the next night.",
+    "zh": "村民投票赶走了 4 号，也就是自己的预言家。狼在第二天夜里获胜。"
+   }
+  }
+ ]
+};
+const $ = id => document.getElementById(id), root = document.documentElement;
+const T = {
+  en: { soon: "Public test opens soon", get: "Download for Mac", show: "Reveal the roles", hide: "Hide the roles", hidden: "?",
+        ends: d => d ? `The test runs for 30 days from the day the build was made, not from the day you install it. This build stops on ${d}.`
+                     : "The test runs for 30 days from the day the build is made, not from the day you install it. The end date will be shown here with the download." },
+  zh: { soon: "公开测试即将开放", get: "下载 Mac 版", show: "揭晓身份", hide: "隐藏身份", hidden: "？",
+        ends: d => d ? `30 天从安装包生成那天算起，不是从你安装那天算起。这个版本在 ${d} 停用。`
+                     : "30 天从安装包生成那天算起，不是从你安装那天算起。停用日期会和下载一起公布在这里。" }
+};
+let lang = "en", open = false;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+function draw() {
+  const t = T[lang];
+  root.dataset.lang = lang; root.lang = lang === "zh" ? "zh-Hans" : "en";
+  document.querySelectorAll("[data-get]").forEach(s => {
+    let b;
+    if (RELEASE.url) { b = el("a", t.get, "go"); b.href = RELEASE.url; } else { b = el("span", t.soon, "go"); b.setAttribute("aria-disabled", "true"); }
+    s.replaceChildren(b);
+  });
+  $("file").replaceChildren(); if (RELEASE.url) { $("file").append(RELEASE.size + (RELEASE.sha256 ? " · SHA-256 " : "")); if (RELEASE.sha256) $("file").append(el("code", RELEASE.sha256)); }
+  $("ends").textContent = t.ends(RELEASE.expires && new Date(RELEASE.expires + "T12:00").toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { day: "numeric", month: "long", year: "numeric" }));
+  $("about").textContent = GAME.about[lang];
+  $("flip").textContent = open ? t.hide : t.show; $("flip").setAttribute("aria-pressed", open);
+  $("game").classList.toggle("open", open);
+  $("seats").replaceChildren(...GAME.seats.map(([n, r]) => { const li = el("li"); li.append(el("b", n), el("span", open ? GAME.roles[lang][r] : t.hidden, "role" + (open && r === "wolf" ? " w" : ""))); return li; }));
+  const wolf = GAME.seats.find(s => s[1] === "wolf")[0];
+  $("talk").replaceChildren(...GAME.talk.map(x => {
+    const li = el("li", null, x.by === wolf ? "isw" : "");
+    if (x.ev) { li.append(el("b", ""), el("span", x.ev[lang], "ev")); } else { const p = el("p", x.say); p.lang = "en-US"; li.append(el("b", x.by), p); }
+    return li;
+  }));
+}
+$("lang").onclick = () => { lang = lang === "en" ? "zh" : "en"; try { localStorage.setItem("yama-lang", lang); } catch {} draw(); };
+$("flip").onclick = () => { open = !open; draw(); };
+try { lang = localStorage.getItem("yama-lang") || (navigator.language.startsWith("zh") ? "zh" : "en"); } catch {}
+draw();
+</script>
+</body>
+</html>
