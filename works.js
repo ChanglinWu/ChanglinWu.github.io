@@ -53,7 +53,7 @@ window.WORKS = {
       url: "/yama/",
       meta: "macOS app · Apple silicon",
       year: 2026,
-      desc: "Local language models play Werewolf on your own Mac. Watch, or take a seat. Public test opens soon.",
+      desc: "Local language models play Werewolf on your own Mac. Watch, or take a seat. Public test until 23 January 2027.",
       tags: ["macOS", "LLM", "Game"],
       links: [
         { label: "Guide", url: "/yama/guide.html" },
