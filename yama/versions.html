@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YaMa: versions</title>
+<meta name="description" content="Every released build of YaMa: date, what changed, download and checksum.">
+<meta name="theme-color" content="#10182b">
+<link rel="canonical" href="https://changlinwu.github.io/yama/versions.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310182b'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23f3dfa2'/%3E%3Cpath d='M3 26 13 11l6 9 3-4 7 10z' fill='%238fa6c9'/%3E%3C/svg%3E">
+<style>
+:root{--night:#10182b;--moon:#f3dfa2;--frost:#dfe7f3;--snow:#f3f5f8;--ink:#172036;--soft:#55617a;--rule:#cfd6e1;--code:#e4e9f1;
+  --serif:"New York",ui-serif,"Iowan Old Style",Charter,Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.65 var(--sans)}
+html[data-lang=en] [lang=zh-Hans],html[data-lang=zh] [lang=en]:not(html){display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid #2f5fb3;outline-offset:3px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.head{background:var(--night);color:var(--frost)}
+.head :focus-visible{outline-color:var(--moon)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.name{font:600 1.2rem var(--serif);text-decoration:none}
+.lang{background:none;border:1px solid #4a5a7c;border-radius:6px;padding:8px 14px;font-size:.9rem;min-height:40px}
+.lang:hover{border-color:var(--moon)}
+.intro{padding-top:44px;padding-bottom:60px}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.08}
+.intro p{margin-top:18px;color:#c5d0e4;max-width:36em;font-size:1.08rem}
+main{padding:16px 0 80px}
+.step{padding:44px 0;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:0}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2}
+.step>p,.step>ul,.step>ol{margin-top:14px;max-width:62ch}
+ul,ol{padding-left:1.4em}
+li{padding:4px 0}
+li::marker{color:var(--soft)}
+h3{font-size:1.05rem;font-weight:600;margin-top:28px}
+.soft{color:var(--soft)}
+.cmd{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--code);border-radius:8px;padding:8px 8px 8px 16px;margin-top:12px}
+.cmd code{overflow-x:auto;white-space:nowrap;padding:6px 0;min-width:0}
+code{font:.88em ui-monospace,"SF Mono",Menlo,monospace}
+.copy{flex:none;background:var(--ink);color:#fff;border:0;border-radius:6px;min-height:40px;min-width:76px;padding:0 14px;font-size:.9rem}
+.copy:hover{background:#2a3757}
+dt{font-weight:600;margin-top:22px}
+dd{color:var(--soft);max-width:62ch;margin-top:4px}
+.back{display:inline-block;margin-top:36px}
+</style>
+<style>
+.when{color:var(--soft);font-size:.95rem;margin-top:6px!important}
+.sum{color:var(--soft);font-size:.9rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="wrap bar"><a class="name" href="./">YaMa 山</a>
+    <button class="lang" type="button" id="lang"><span lang="en">中文</span><span lang="zh-Hans">English</span></button></div>
+  <header class="wrap intro">
+    <h1><span lang="en">Versions</span><span lang="zh-Hans">历史版本</span></h1>
+    <p><span lang="en">Every released build of YaMa, newest first. Each is a test build that stops working on the date given.</span>
+       <span lang="zh-Hans">YaMa 发布过的每个版本，新的在前。每个都是限时测试版，到所写的日期停用。</span></p>
+  </header>
+</div>
+<main class="wrap">
+<section class="step" id="v1.1.0demo">
+  <h2>1.1.0demo</h2>
+  <p class="when"><span lang="en">25 December 2026 · stops on 24 January 2027</span><span lang="zh-Hans">2026 年 12 月 25 日 · 2027 年 1 月 24 日停用</span></p>
+  <ul lang="en"><li>A game room: the app downloads games from <a href="https://github.com/ChanglinWu/yama/tree/main/games">the public repository</a> and only takes files that the author has signed.</li><li>Three games: Werewolf, Color Eights and Odd Word.</li><li>A game is downloaded the first time you play it; after that it needs no internet.</li></ul>
+  <ul lang="zh-Hans"><li>新增游戏房间：应用从<a href="https://github.com/ChanglinWu/yama/tree/main/games">公开仓库</a>下载游戏，只接受作者签过名的文件。</li><li>三个游戏：狼人杀、四色接龙、词语卧底。</li><li>第一次玩某个游戏时下载一次，之后不需要联网。</li></ul>
+  <p><a href="https://github.com/ChanglinWu/ChanglinWu.github.io/releases/download/yama-1.1.0demo/YaMa-1.1.0demo.dmg"><span lang="en">Download YaMa-1.1.0demo.dmg</span><span lang="zh-Hans">下载 YaMa-1.1.0demo.dmg</span></a> · 69 MB</p>
+  <p class="sum">SHA-256 <code>9615b51a1538a0544935aa0cf18479df876431ac6967b58bdff901517609cfa1</code></p>
+</section>
+<section class="step" id="v1.0.0demo">
+  <h2>1.0.0demo</h2>
+  <p class="when"><span lang="en">First released 24 December 2026, rebuilt 25 December 2026 · stops on 24 January 2027</span><span lang="zh-Hans">2026 年 12 月 24 日首次发布，12 月 25 日重新构建 · 2027 年 1 月 24 日停用</span></p>
+  <ul lang="en"><li>The first public test build: Werewolf between local models, with a seat for you.</li><li>Rebuild of 25 December: the texts of the game come from the public repository instead of the app, and guests that join over MCP can use their tools again.</li></ul>
+  <ul lang="zh-Hans"><li>第一个公开测试版：本机模型之间的狼人杀，你也可以入座。</li><li>12 月 25 日重新构建：游戏的文字改为从公开仓库下载，不再放在应用里；通过 MCP 加入的访客可以重新使用工具。</li></ul>
+  <p><a href="https://github.com/ChanglinWu/ChanglinWu.github.io/releases/download/yama-1.0.0demo/YaMa-1.0.0demo.dmg"><span lang="en">Download YaMa-1.0.0demo.dmg</span><span lang="zh-Hans">下载 YaMa-1.0.0demo.dmg</span></a> · 71 MB</p>
+  <p class="sum">SHA-256 <code>886360e89cd9b0b3597e835f523565bd822684275c107b552efdaa31d128114d</code></p>
+</section>
+<a class="back" href="./"><span lang="en">Back to YaMa</span><span lang="zh-Hans">回到 YaMa</span></a>
+</main>
+<script>
+const root = document.documentElement;
+let lang = "en";
+const draw = () => { root.dataset.lang = lang; root.lang = lang === "zh" ? "zh-Hans" : "en"; };
+document.getElementById("lang").onclick = () => { lang = lang === "en" ? "zh" : "en"; try { localStorage.setItem("yama-lang", lang); } catch {} draw(); };
+try { lang = localStorage.getItem("yama-lang") || (navigator.language.startsWith("zh") ? "zh" : "en"); } catch {}
+draw();
+</script>
+</body>
+</html>
